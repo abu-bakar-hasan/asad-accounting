@@ -4,31 +4,55 @@ export const categories: ServiceCategory[] = [
   {
     id: "taxation",
     name: "Taxation & GST",
-    description: "Advisory, return filings, and registrations for GST and Income Tax.",
+    description: "GST setup, monthly returns, and income tax filing.",
+    hi: {
+      name: "टैक्स और GST",
+      description: "GST रजिस्ट्रेशन, मासिक रिटर्न और इनकम टैक्स फाइलिंग।",
+    },
   },
   {
     id: "accounting",
     name: "Accounting & Audit",
-    description: "Bookkeeping, financial statement finalization, and bank report preparation.",
+    description: "Daily books, balance sheets, and bank loan CMA reports.",
+    hi: {
+      name: "अकाउंटिंग और ऑडिट",
+      description: "रोज़ का हिसाब, बैलेंस शीट और बैंक लोन की CMA रिपोर्ट।",
+    },
   },
   {
     id: "registration",
-    name: "Business Registration",
-    description: "Corporate, partnership, and non-profit firm incorporation.",
+    name: "Business Setup",
+    description: "Private Limited, OPC, and LLP company registration.",
+    hi: {
+      name: "बिज़नेस रजिस्ट्रेशन",
+      description: "प्राइवेट लिमिटेड, OPC और LLP कंपनी का रजिस्ट्रेशन।",
+    },
   },
   {
     id: "licenses",
-    name: "Licenses & Certifications",
-    description: "Mandatory government approvals, MSME, FSSAI, and digital signatures.",
+    name: "Licenses",
+    description: "MSME Udyam, FSSAI food license, and brand trademarks.",
+    hi: {
+      name: "लाइसेंस और सर्टिफिकेट",
+      description: "MSME उद्यम, FSSAI फ़ूड लाइसेंस और ट्रेडमार्क रजिस्ट्रेशन।",
+    },
   },
   {
     id: "legal",
-    name: "Legal & Compliance",
-    description: "Statutory labor benefits, deed drafting, and legal documentation.",
+    name: "PF & ESI",
+    description: "Staff PF and ESI registration and monthly returns.",
+    hi: {
+      name: "PF और ESI",
+      description: "कर्मचारियों के PF व ESI रजिस्ट्रेशन और मासिक फाइलिंग।",
+    },
   },
   {
     id: "tender",
-    name: "Tender & Documentation",
-    description: "E-tender bid preparation, portal registrations, and grant applications.",
+    name: "Tenders",
+    description: "Government e-tender bids and Digital Signature (DSC) setup.",
+    hi: {
+      name: "टेंडर और DSC",
+      description: "सरकारी ई-टेंडर फाइलिंग और डिजिटल सिग्नेचर (DSC) मदद।",
+    },
   },
 ];

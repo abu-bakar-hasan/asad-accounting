@@ -4,7 +4,6 @@ import {
   AboutPreview,
   ProcessSection,
   FAQSection,
-  ContactSection,
 } from "@/features/home";
 
 export default function HomePage() {
@@ -15,7 +14,6 @@ export default function HomePage() {
       <AboutPreview />
       <ProcessSection />
       <FAQSection />
-      <ContactSection />
     </main>
   );
 }

@@ -1,22 +1,6 @@
-import React from "react";
+import Image from "next/image";
 
-export function AsadLogo({ className = "w-9 h-9" }: { className?: string }) {
-  return (
-    <svg
-      viewBox="0 0 40 40"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      className={className}
-    >
-      <path
-        d="M20 4L7 34H14.5L20 20.5L25.5 34H33L20 4Z"
-        fill="#17452D"
-      />
-      <path
-        d="M20 11L14 25.5H26L20 11Z"
-        fill="#287A45"
-      />
-      <circle cx="20" cy="28.5" r="3" fill="#829A86" />
-    </svg>
-  );
+export function AsadLogo({ className = "h-auto w-56", variant = "full" }: { className?: string; variant?: "full" | "mark" | "light" }) {
+  const mark = variant === "mark";
+  return <Image src={mark ? "/images/asad-mark.svg" : `/images/asad-accountancy${variant === "light" ? "-light" : ""}.svg`} alt={mark ? "" : "ASAD Accounting & Tax Solution"} width={mark ? 451 : 1625} height={368} className={className} unoptimized />;
 }

@@ -1,48 +1,49 @@
 import type { Metadata } from "next";
-import { Container } from "@/components/layout/container";
-import { SectionHeading } from "@/components/shared/section-heading";
+import { LegalPageView, type LegalSectionItem } from "@/components/shared/legal-page-view";
 import { business } from "@/config/business";
 
 export const metadata: Metadata = {
   title: `Terms & Conditions — ${business.name}`,
-  description: `Terms and Conditions for professional advisory and filing services with ${business.name}.`,
+  description: `Simple terms for working with ${business.name}.`,
 };
+
+const sections: LegalSectionItem[] = [
+  {
+    heading: "1. Your papers",
+    hiHeading: "1. सही कागज़ और जानकारी",
+    body: "Please share true, complete, and up-to-date bills and ID papers. All filings are based on the records you provide.",
+    hiBody: "कृपया सही, पूरे और ताज़ा बिल व पहचान पत्र दें। सभी फाइलिंग आपके दिए गए रिकॉर्ड के आधार पर ही की जाती हैं।",
+  },
+  {
+    heading: "2. Due dates",
+    hiHeading: "2. समय पर कागज़ भेजना",
+    body: "We remind clients before due dates, and we ask that you send papers at least 3 to 5 working days early to avoid portal rush or late fees.",
+    hiBody: "हम तारीख से पहले याद दिलाते हैं, लेकिन लेट फीस या पोर्टल धीमा होने से बचने के लिए कृपया 3 से 5 दिन पहले कागज़ भेज दें।",
+  },
+  {
+    heading: "3. Scope of work",
+    hiHeading: "3. काम का दायरा",
+    body: "We prepare and file applications on your behalf. Final approval, certificates, or refunds depend on the government departments (CBIC, CBDT, MCA, etc.).",
+    hiBody: "हम आपकी ओर से आवेदन तैयार और जमा करते हैं। अंतिम मंज़ूरी, सर्टिफिकेट या रिफंड संबंधित सरकारी विभाग के नियमों पर निर्भर करता है।",
+  },
+  {
+    heading: "4. Questions",
+    hiHeading: "4. संपर्क",
+    body: `For any questions before starting work, email ${business.email} or call ${business.displayPhone}.`,
+    hiBody: `काम शुरू करने से पहले किसी भी जानकारी के लिए ${business.email} पर लिखें या ${business.displayPhone} पर कॉल करें।`,
+  },
+];
 
 export default function TermsPage() {
   return (
-    <main className="py-16">
-      <Container className="space-y-8 max-w-3xl">
-        <SectionHeading
-          title="Terms & Conditions"
-          description="Last updated: 2026"
-        />
-
-        <div className="prose prose-zinc text-muted text-sm leading-relaxed space-y-6">
-          <p>
-            By engaging {business.name} for accounting, taxation, company registration, or licensing services, you agree to the following terms and guidelines.
-          </p>
-
-          <h3 className="text-base font-bold text-foreground">1. Client Responsibilities</h3>
-          <p>
-            Clients are responsible for providing authentic, complete, and accurate financial and identity documentation in a timely manner. The firm relies on client-provided records for all tax and statutory filings.
-          </p>
-
-          <h3 className="text-base font-bold text-foreground">2. Statutory Deadlines & Penalties</h3>
-          <p>
-            While we make every effort to notify clients of upcoming deadlines, clients must provide documentation with adequate lead time (at least 3 to 5 business days prior to statutory due dates) to avoid late filing fees or portal traffic delays.
-          </p>
-
-          <h3 className="text-base font-bold text-foreground">3. Professional Scope</h3>
-          <p>
-            The services provided are professional advisory and filing assistance. Final acceptance, approval, or issuance of licenses, refunds, and registrations rests with the respective government regulatory authorities (CBDT, CBIC, MCA, etc.).
-          </p>
-
-          <h3 className="text-base font-bold text-foreground">4. Contact</h3>
-          <p>
-            For any clarifications regarding an engagement, please write to {business.email}.
-          </p>
-        </div>
-      </Container>
-    </main>
+    <LegalPageView
+      title="Terms & Conditions"
+      hiTitle="नियम व शर्तें"
+      updatedLabel="Last updated: 2026"
+      hiUpdatedLabel="अंतिम अपडेट: 2026"
+      intro={`When you work with ${business.name} for tax, accounting, or registration help, these simple terms apply.`}
+      hiIntro={`टैक्स, अकाउंटिंग या रजिस्ट्रेशन के काम के लिए ${business.hiName} से जुड़ने पर ये सामान्य नियम लागू होते हैं।`}
+      sections={sections}
+    />
   );
 }

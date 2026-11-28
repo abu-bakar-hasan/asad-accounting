@@ -1,0 +1,89 @@
+.row {
+  border-bottom: 1px solid var(--color-sage-400);
+}
+
+.trigger {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: 1.5rem 0;
+  color: var(--foreground);
+  text-align: left;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.5;
+  cursor: pointer;
+  transition: color 200ms ease;
+}
+
+.trigger:hover,
+.row[data-expanded="true"] .trigger {
+  color: var(--color-brand-900);
+}
+
+.trigger:focus-visible {
+  outline: 2px solid var(--color-brand-800);
+  outline-offset: 5px;
+  border-radius: 2px;
+}
+
+.icon {
+  position: relative;
+  flex: 0 0 16px;
+  height: 16px;
+}
+
+.icon::before,
+.icon::after {
+  content: "";
+  position: absolute;
+  top: 7px;
+  left: 2px;
+  width: 12px;
+  height: 1.5px;
+  border-radius: 1px;
+  background: currentColor;
+}
+
+.icon::after {
+  transform: rotate(90deg);
+  transition: transform 280ms ease, opacity 280ms ease;
+}
+
+.row[data-expanded="true"] .icon::after {
+  transform: rotate(0deg);
+  opacity: 0;
+}
+
+.answer {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  visibility: hidden;
+  transition: grid-template-rows 350ms cubic-bezier(.22, 1, .36, 1), opacity 250ms ease, visibility 350ms;
+}
+
+.row[data-expanded="true"] .answer {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  visibility: visible;
+}
+
+.clip { min-height: 0; overflow: hidden; }
+.copy {
+  padding: 0 2.5rem 1.5rem 0;
+  color: var(--muted);
+  font-size: .9375rem;
+  line-height: 1.8;
+}
+
+@media (max-width: 639px) {
+  .trigger { padding: 1.25rem 0; font-size: .9375rem; gap: 1rem; }
+  .copy { padding-right: 1.5rem; font-size: .875rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .answer, .icon::after, .trigger { transition: none; }
+}

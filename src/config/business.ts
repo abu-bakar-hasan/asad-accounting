@@ -1,7 +1,10 @@
 export const business = {
   name: "ASAD Accounting & Tax Solution",
-  tagline: "Your Partner in Accounting, Taxation & Business Compliance",
+  hiName: "असद अकाउंटिंग एंड टैक्स सॉल्यूशन",
+  tagline: "Simple accounting, tax filing, and business setup in Pakur.",
+  hiTagline: "पाकुड़ में आसान अकाउंटिंग, टैक्स फाइलिंग और बिज़नेस रजिस्ट्रेशन।",
   proprietor: "Md Asad Ansari",
+  hiProprietor: "मो. असद अंसारी",
   qualification: "CMA Finalist",
   phone: "+918797124734",
   displayPhone: "+91 8797124734",
@@ -10,12 +13,18 @@ export const business = {
   instagram: "@being.asad.ansari",
   address: {
     primary: "Shop No. 14, Bus Stand, Pakur, Jharkhand – 816107",
+    hiPrimary: "दुकान नं. 14, बस स्टैंड, पाकुड़, झारखंड – 816107",
     alternative: "Harindanga Bazar, Pakur, Jharkhand – 816107",
+    hiAlternative: "हरिणडांगा बाज़ार, पाकुड़, झारखंड – 816107",
     city: "Pakur",
+    hiCity: "पाकुड़",
     state: "Jharkhand",
+    hiState: "झारखंड",
     postalCode: "816107",
     country: "India",
   },
   disclaimer:
-    "Service descriptions, statutory timelines, and regulatory details on this website are organized for informational guidance. Exact scope, eligibility, and fees are confirmed directly with Md Asad Ansari (CMA Finalist) upon consultation.",
+    "Details on this site are a general guide. Scope, timeline, and fees are confirmed directly with Md Asad Ansari before work starts.",
+  hiDisclaimer:
+    "इस वेबसाइट की जानकारी सामान्य मार्गदर्शन के लिए है। काम शुरू करने से पहले समय, नियम और फीस की पुष्टि सीधे मो. असद अंसारी से होती है।",
 };

@@ -1,19 +1,31 @@
+"use client";
+
 import { HugeiconsIcon } from "@hugeicons/react";
 import { ArrowUpRight01Icon } from "@hugeicons/core-free-icons";
 import { getWhatsAppUrl } from "@/lib/whatsapp";
+import { useLanguage } from "@/lib/i18n";
 import { business } from "@/config/business";
 import { cn } from "@/lib/utils";
 
 export function WhatsAppButton({
-  text = "Chat on WhatsApp",
+  text,
+  hiText,
   className,
 }: {
   text?: string;
+  hiText?: string;
   className?: string;
 }) {
+  const { t } = useLanguage();
+  const label = t(text ?? "Chat on WhatsApp", hiText ?? "WhatsApp पर बात करें");
+  const message = t(
+    "Hello Asad ji, I need help with accounting or tax work.",
+    "नमस्ते असद जी, मुझे अकाउंटिंग या टैक्स के काम में मदद चाहिए।"
+  );
+
   return (
     <a
-      href={getWhatsAppUrl(business.phone)}
+      href={getWhatsAppUrl(business.phone, message)}
       target="_blank"
       rel="noopener noreferrer"
       className={cn(
@@ -21,7 +33,7 @@ export function WhatsAppButton({
         className
       )}
     >
-      <span>{text}</span>
+      <span>{label}</span>
       <HugeiconsIcon icon={ArrowUpRight01Icon} size={16} />
     </a>
   );

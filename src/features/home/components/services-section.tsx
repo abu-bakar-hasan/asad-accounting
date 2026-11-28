@@ -1,3 +1,5 @@
+"use client";
+
 import React from "react";
 import Link from "next/link";
 import { HugeiconsIcon } from "@hugeicons/react";
@@ -8,10 +10,12 @@ import {
   getAllServices,
   getAllCategories,
 } from "@/features/services/utils/get-service";
+import { useLanguage } from "@/lib/i18n";
 
 export function ServicesSection() {
   const services = getAllServices();
   const categories = getAllCategories();
+  const { t } = useLanguage();
 
   return (
     <section id="services" className="relative overflow-hidden py-20 lg:py-28 bg-background">
@@ -21,21 +25,23 @@ export function ServicesSection() {
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
           <div className="max-w-2xl">
             <div aria-hidden="true" className="mb-4 h-1 w-12 rounded-full bg-brand-800" />
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-foreground leading-[1.12]">
-              Explore Our Services
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-foreground leading-[1.14]">
+              {t("Services we handle", "हमारी प्रमुख सेवाएं")}
             </h2>
             <p className="text-base sm:text-lg text-muted mt-2.5 sm:mt-3 leading-relaxed max-w-[650px]">
-              From everyday tax filings to complex business registrations, find
-              the support you need.
+              {t(
+                "Monthly tax filings, daily books, or new company setup—pick what you need.",
+                "महीने की टैक्स फाइलिंग हो, बही-खाता या नया रजिस्ट्रेशन—जो काम हो, यहाँ चुनें।"
+              )}
             </p>
           </div>
 
-          {/* Browse All Services Link */}
+          {/* See All Services Link */}
           <Link
             href="/services"
             className="group inline-flex items-center gap-1.5 text-brand-900 hover:text-brand-800 font-semibold text-sm sm:text-base transition-colors shrink-0 self-start md:self-end"
           >
-            <span>Browse All Services</span>
+            <span>{t("See all services", "सभी सेवाएं देखें")}</span>
             <HugeiconsIcon
               icon={ArrowUpRight01Icon}
               size={18}

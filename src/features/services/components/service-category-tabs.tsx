@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { useLanguage } from "@/lib/i18n";
 import type { ServiceCategory } from "../types/service";
 
 interface ServiceCategoryTabsProps {
@@ -16,6 +17,8 @@ export function ServiceCategoryTabs({
   onSelectCategory,
   totalServicesCount,
 }: ServiceCategoryTabsProps) {
+  const { lang, t } = useLanguage();
+
   return (
     <div className="border-b border-border">
       <div className="flex items-center gap-6 sm:gap-8 overflow-x-auto no-scrollbar scroll-smooth pb-px">
@@ -31,7 +34,10 @@ export function ServiceCategoryTabs({
               : "text-muted hover:text-foreground font-medium"
           }`}
         >
-          <span>All Services{totalServicesCount !== undefined ? ` (${totalServicesCount})` : ""}</span>
+          <span>
+            {t("All Services", "सभी सेवाएं")}
+            {totalServicesCount !== undefined ? ` (${totalServicesCount})` : ""}
+          </span>
           {activeCategory === "all" && (
             <span
               className="absolute bottom-0 left-0 right-0 h-[2.5px] bg-brand-900 rounded-full"
@@ -57,7 +63,7 @@ export function ServiceCategoryTabs({
                   : "text-muted hover:text-foreground font-medium"
               }`}
             >
-              <span>{cat.name}</span>
+              <span>{lang === "hi" ? cat.hi.name : cat.name}</span>
               {isActive && (
                 <span
                   className="absolute bottom-0 left-0 right-0 h-[2.5px] bg-brand-900 rounded-full"

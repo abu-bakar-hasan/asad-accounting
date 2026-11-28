@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import { useLanguage } from "@/lib/i18n";
 import type { Service, ServiceCategory } from "../types/service";
 import { ServiceCategoryTabs } from "./service-category-tabs";
 import { ExpandingServiceRow } from "./expanding-service-row";
@@ -16,15 +17,16 @@ export function ServiceDirectory({
   services,
   categories,
 }: ServiceDirectoryProps) {
+  const { t } = useLanguage();
   const [activeCategory, setActiveCategory] = useState<string>("all");
-  const [expandedSlug, setExpandedSlug] = useState<string | null>(null);
+  const [expandedSlug, setExpandedSlug] = useState<string | null | undefined>(undefined);
 
   const filteredServices =
     activeCategory === "all"
       ? highlights.flatMap((slug) => services.filter((service) => service.slug === slug))
       : services.filter((s) => s.category === activeCategory);
 
-  const activeSlug = expandedSlug ?? filteredServices[0]?.slug;
+  const activeSlug = expandedSlug === undefined ? filteredServices[0]?.slug : expandedSlug;
 
   return (
     <div className="space-y-8 sm:space-y-10">
@@ -34,7 +36,7 @@ export function ServiceDirectory({
         activeCategory={activeCategory}
         onSelectCategory={(category) => {
           setActiveCategory(category);
-          setExpandedSlug(null);
+          setExpandedSlug(undefined);
         }}
       />
 
@@ -48,7 +50,6 @@ export function ServiceDirectory({
               index={index}
               expanded={activeSlug === service.slug}
               onExpand={() => setExpandedSlug(service.slug)}
-              onCollapse={() => setExpandedSlug((current) => current === service.slug ? null : current)}
               onToggle={() => setExpandedSlug(activeSlug === service.slug ? null : service.slug)}
             />
           ))}
@@ -57,14 +58,14 @@ export function ServiceDirectory({
         /* Empty State */
         <div className="py-16 text-center rounded-3xl bg-surface border border-border">
           <p className="text-base font-medium text-foreground mb-3">
-            No services available in this category yet.
+            {t("No services listed here yet.", "इस श्रेणी में अभी कोई सेवा नहीं है।")}
           </p>
           <button
             type="button"
             onClick={() => setActiveCategory("all")}
             className="text-sm font-semibold text-brand-900 hover:text-brand-800 hover:underline cursor-pointer"
           >
-            Return to All Services
+            {t("Show all services", "सभी सेवाएं देखें")}
           </button>
         </div>
       )}

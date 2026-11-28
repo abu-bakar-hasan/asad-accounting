@@ -13,9 +13,12 @@ import { Container } from "@/components/layout/container";
 import { SectionHeading } from "@/components/shared/section-heading";
 import { WhatsAppButton } from "@/components/shared/whatsapp-button";
 import { business } from "@/config/business";
+import { useLanguage } from "@/lib/i18n";
 
 export function ContactSection() {
   const [submitted, setSubmitted] = useState(false);
+  const { lang, t } = useLanguage();
+  const isHi = lang === "hi";
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -28,11 +31,14 @@ export function ContactSection() {
         {/* Contact info column */}
         <div className="lg:col-span-5 space-y-6">
           <SectionHeading
-            title="Speak with Our Tax & Compliance Team"
-            description="Whether you need a new GST registration, quick ITR filing, or complete accounting support, reach out directly."
+            title={t("Talk to us directly", "सीधे हमसे बात करें")}
+            description={t(
+              "Need a GST number, ITR filing, or daily bookkeeping? Call, message on WhatsApp, or visit us in Pakur.",
+              "GST नंबर, ITR फाइलिंग या बही-खाते की ज़रूरत है? कॉल करें, WhatsApp भेजें या पाकुड़ ऑफिस आएं।"
+            )}
           />
 
-          <div className="space-y-4 pt-2">
+          <div className="space-y-4 pt-2" id="locations">
             <a
               href={`tel:${business.phone}`}
               className="flex items-center gap-4 p-4 rounded-xl bg-surface border border-border hover:border-brand-700 transition-colors group"
@@ -41,7 +47,9 @@ export function ContactSection() {
                 <HugeiconsIcon icon={Call02Icon} size={20} />
               </div>
               <div>
-                <span className="text-xs text-muted block">Direct Phone</span>
+                <span className="text-xs text-muted block">
+                  {t("Phone", "फ़ोन नंबर")}
+                </span>
                 <span className="text-sm font-semibold text-foreground">
                   {business.displayPhone}
                 </span>
@@ -56,7 +64,9 @@ export function ContactSection() {
                 <HugeiconsIcon icon={Mail01Icon} size={20} />
               </div>
               <div>
-                <span className="text-xs text-muted block">Primary Email</span>
+                <span className="text-xs text-muted block">
+                  {t("Email", "ईमेल")}
+                </span>
                 <span className="text-sm font-semibold text-foreground">
                   {business.email}
                 </span>
@@ -68,9 +78,11 @@ export function ContactSection() {
                 <HugeiconsIcon icon={Location01Icon} size={20} />
               </div>
               <div>
-                <span className="text-xs text-muted block">Headquarters</span>
+                <span className="text-xs text-muted block">
+                  {t("Office", "ऑफिस")}
+                </span>
                 <span className="text-sm font-semibold text-foreground">
-                  {business.address.city}, {business.address.state} – {business.address.postalCode}
+                  {t(business.address.primary, business.address.hiPrimary)}
                 </span>
               </div>
             </div>
@@ -86,10 +98,13 @@ export function ContactSection() {
           <div className="bg-surface rounded-2xl p-8 border border-border shadow-xs space-y-6">
             <div className="space-y-1">
               <h3 className="text-xl font-bold text-foreground">
-                Request a Consultation / Callback
+                {t("Request a callback", "कॉल बैक के लिए भेजें")}
               </h3>
               <p className="text-xs text-muted">
-                Submit your requirement and we will contact you with details and service scope.
+                {t(
+                  "Share what you need. We will call back with the document checklist and fees.",
+                  "अपनी ज़रूरत लिखें। हम आपको ज़रूरी कागज़ों की लिस्ट और फीस की जानकारी कॉल पर देंगे।"
+                )}
               </p>
             </div>
 
@@ -101,10 +116,13 @@ export function ContactSection() {
                   className="text-brand-900 mx-auto"
                 />
                 <h4 className="text-base font-bold text-brand-950">
-                  Inquiry Received!
+                  {t("Request received", "आपका संदेश मिल गया")}
                 </h4>
                 <p className="text-xs text-brand-900">
-                  Thank you. We will get back to you shortly at the provided number.
+                  {t(
+                    "Thank you. We will call you back shortly at the number you shared.",
+                    "धन्यवाद। हम जल्द ही आपके दिए गए नंबर पर कॉल करेंगे।"
+                  )}
                 </p>
               </div>
             ) : (
@@ -114,16 +132,16 @@ export function ContactSection() {
                     type="text"
                     required
                     suppressHydrationWarning
-                    aria-label="Full Name"
-                    placeholder="Full Name"
+                    aria-label={t("Full Name", "पूरा नाम")}
+                    placeholder={t("Your Name", "आपका नाम")}
                     className="w-full px-4 py-3 rounded-xl bg-background border border-border text-sm focus:outline-none focus:border-brand-700"
                   />
                   <input
                     type="tel"
                     required
                     suppressHydrationWarning
-                    aria-label="Phone Number"
-                    placeholder="Phone Number (+91)"
+                    aria-label={t("Phone Number", "मोबाइल नंबर")}
+                    placeholder={t("Phone Number (+91)", "मोबाइल नंबर (+91)")}
                     className="w-full px-4 py-3 rounded-xl bg-background border border-border text-sm focus:outline-none focus:border-brand-700"
                   />
                 </div>
@@ -131,45 +149,48 @@ export function ContactSection() {
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <select
                     suppressHydrationWarning
-                    aria-label="Service Needed"
+                    aria-label={t("Service Needed", "किस काम में मदद चाहिए")}
                     className="w-full px-4 py-3 rounded-xl bg-background border border-border text-sm focus:outline-none focus:border-brand-700"
                   >
-                    <option>GST Registration / Return Filing</option>
-                    <option>Income Tax Return (ITR)</option>
-                    <option>Accounting & Bookkeeping</option>
-                    <option>Company / LLP Incorporation</option>
-                    <option>NGO / Trust 12A & 80G</option>
-                    <option>MSME / FSSAI License</option>
-                    <option>Other Legal Compliance</option>
+                    <option>{isHi ? "GST रजिस्ट्रेशन / रिटर्न फाइलिंग" : "GST Registration / Return Filing"}</option>
+                    <option>{isHi ? "इनकम टैक्स रिटर्न (ITR)" : "Income Tax Return (ITR)"}</option>
+                    <option>{isHi ? "अकाउंटिंग और बही-खाता" : "Accounting & Bookkeeping"}</option>
+                    <option>{isHi ? "कंपनी / LLP रजिस्ट्रेशन" : "Company / LLP Registration"}</option>
+                    <option>{isHi ? "NGO / ट्रस्ट 12A और 80G" : "NGO / Trust 12A & 80G"}</option>
+                    <option>{isHi ? "MSME / FSSAI लाइसेंस" : "MSME / FSSAI License"}</option>
+                    <option>{isHi ? "अन्य सेवाएं" : "Other Help"}</option>
                   </select>
 
                   <select
                     suppressHydrationWarning
-                    aria-label="Business Entity"
+                    aria-label={t("Business Type", "बिज़नेस का प्रकार")}
                     className="w-full px-4 py-3 rounded-xl bg-background border border-border text-sm focus:outline-none focus:border-brand-700"
                   >
-                    <option>Individual / Salaried</option>
-                    <option>Sole Proprietorship</option>
-                    <option>Partnership Firm / LLP</option>
-                    <option>Private Limited Company</option>
-                    <option>NGO / Trust / Society</option>
+                    <option>{isHi ? "व्यक्तिगत / नौकरीपेशा" : "Individual / Salaried"}</option>
+                    <option>{isHi ? "दुकान / प्रोप्राइटरशिप" : "Shop / Proprietorship"}</option>
+                    <option>{isHi ? "पार्टनरशिप फर्म / LLP" : "Partnership / LLP"}</option>
+                    <option>{isHi ? "प्राइवेट लिमिटेड कंपनी" : "Private Limited Company"}</option>
+                    <option>{isHi ? "NGO / ट्रस्ट / सोसाइटी" : "NGO / Trust / Society"}</option>
                   </select>
                 </div>
 
                 <textarea
                   rows={3}
                   suppressHydrationWarning
-                  aria-label="Message or Query Details"
-                  placeholder="Tell us about your requirement or deadlines..."
+                  aria-label={t("Message or details", "संदेश या जानकारी")}
+                  placeholder={t(
+                    "Tell us briefly what you need...",
+                    "संक्षेप में बताएं कि आपको किस काम में मदद चाहिए..."
+                  )}
                   className="w-full px-4 py-3 rounded-xl bg-background border border-border text-sm focus:outline-none focus:border-brand-700 resize-none"
                 ></textarea>
 
                 <button
                   type="submit"
                   suppressHydrationWarning
-                  className="w-full bg-brand-900 hover:bg-brand-800 text-white font-medium py-3.5 rounded-xl transition-colors text-sm shadow-xs flex items-center justify-center gap-2"
+                  className="w-full bg-brand-900 hover:bg-brand-800 text-white font-medium py-3.5 rounded-xl transition-colors text-sm shadow-xs flex items-center justify-center gap-2 cursor-pointer"
                 >
-                  <span>Send Consultation Request</span>
+                  <span>{t("Send request", "संदेश भेजें")}</span>
                   <HugeiconsIcon icon={ArrowRight01Icon} size={16} />
                 </button>
               </form>

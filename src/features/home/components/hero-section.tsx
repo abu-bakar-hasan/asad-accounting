@@ -1,11 +1,16 @@
+"use client";
+
 import React from "react";
 import { Container } from "@/components/layout/container";
+import { useLanguage } from "@/lib/i18n";
 import { ServiceCanvas } from "./service-canvas/service-canvas";
 
 export function HeroSection() {
+  const { t } = useLanguage();
+
   return (
     <section className="relative overflow-hidden pt-12 pb-20 sm:pt-16 sm:pb-24 lg:pt-20 lg:pb-28 px-4 sm:px-6">
-      {/* Ambient Botanical Foliage (Top-Left, matching reference mockup) */}
+      {/* Ambient Botanical Foliage */}
       <div
         className="pointer-events-none absolute -top-8 -left-12 w-64 h-64 sm:w-80 sm:h-80 opacity-40 blur-[2px] -z-10 select-none"
         aria-hidden="true"
@@ -16,7 +21,6 @@ export function HeroSection() {
           xmlns="http://www.w3.org/2000/svg"
           className="w-full h-full transform -rotate-12"
         >
-          {/* Main branch stems */}
           <path
             d="M 10 10 Q 60 70 120 120 Q 150 150 180 190"
             stroke="#287A45"
@@ -24,7 +28,6 @@ export function HeroSection() {
             strokeLinecap="round"
             opacity="0.4"
           />
-          {/* Leaves */}
           <path
             d="M 40 45 C 30 25, 60 20, 70 38 C 75 48, 55 55, 40 45 Z"
             fill="#17452D"
@@ -67,13 +70,20 @@ export function HeroSection() {
       <Container className="relative">
         {/* Centered Introduction */}
         <div className="text-center max-w-4xl mx-auto mb-10 sm:mb-14 lg:mb-16">
-          <h1 className="text-4xl sm:text-5xl lg:text-[62px] font-bold tracking-tight leading-[1.1] mb-5 animate-hero-fade">
-            <span className="text-brand-900 block sm:inline">What can we help you </span>
-            <span className="text-foreground block sm:inline">with today?</span>
+          <h1 className="text-4xl sm:text-5xl lg:text-[62px] font-bold tracking-tight leading-[1.12] mb-5 animate-hero-fade">
+            <span className="text-brand-900 block sm:inline">
+              {t("What can we help you ", "आज किस काम में ")}
+            </span>
+            <span className="text-foreground block sm:inline">
+              {t("with today?", "मदद चाहिए?")}
+            </span>
           </h1>
 
           <p className="text-muted text-base sm:text-lg lg:text-xl font-normal leading-relaxed max-w-[650px] mx-auto animate-hero-delay-1">
-            From tax filing to business registration, find the assistance you need, all in one place.
+            {t(
+              "GST, income tax, daily books, and business setup—clear help in Pakur.",
+              "GST, इनकम टैक्स, बही-खाता और नया बिज़नेस रजिस्ट्रेशन—पाकुड़ में साफ़ और भरोसेमंद मदद।"
+            )}
           </p>
         </div>
 

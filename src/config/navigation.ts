@@ -1,5 +1,6 @@
 export interface NavItem {
   title: string;
+  hiTitle: string;
   href: string;
 }
 
@@ -12,29 +13,29 @@ export const navigationConfig: {
   };
 } = {
   mainNav: [
-    { title: "Home", href: "/" },
-    { title: "Services", href: "/services" },
-    { title: "About", href: "/about" },
-    { title: "Contact", href: "/contact" },
+    { title: "Home", hiTitle: "होम", href: "/" },
+    { title: "Services", hiTitle: "सेवाएं", href: "/services" },
+    { title: "About", hiTitle: "हमारे बारे में", href: "/about" },
+    { title: "Contact", hiTitle: "संपर्क", href: "/contact" },
   ],
   footerNav: {
     services: [
-      { title: "GST Registration", href: "/services/gst-registration" },
-      { title: "GST Return Filing", href: "/services/gst-return-filing" },
-      { title: "Income Tax Return (ITR)", href: "/services/itr-filing" },
-      { title: "Accounting & Bookkeeping", href: "/services/accounting-bookkeeping" },
-      { title: "Company Incorporation", href: "/services/company-incorporation" },
-      { title: "MSME Registration", href: "/services/msme-registration" },
+      { title: "GST Registration", hiTitle: "GST रजिस्ट्रेशन", href: "/services/gst-registration" },
+      { title: "GST Return Filing", hiTitle: "GST रिटर्न फाइलिंग", href: "/services/gst-return-filing" },
+      { title: "Income Tax Return (ITR)", hiTitle: "इनकम टैक्स रिटर्न (ITR)", href: "/services/itr-filing" },
+      { title: "Accounting & Bookkeeping", hiTitle: "अकाउंटिंग और बही-खाता", href: "/services/accounting-bookkeeping" },
+      { title: "Company Registration", hiTitle: "कंपनी रजिस्ट्रेशन", href: "/services/company-incorporation" },
+      { title: "MSME / Udyam", hiTitle: "MSME / उद्यम", href: "/services/msme-registration" },
     ],
     company: [
-      { title: "About Md Asad Ansari", href: "/about" },
-      { title: "All Services", href: "/services" },
-      { title: "Office Locations", href: "/contact#locations" },
-      { title: "Book a Consultation", href: "/contact" },
+      { title: "About Md Asad Ansari", hiTitle: "मो. असद अंसारी", href: "/about" },
+      { title: "All Services", hiTitle: "सभी सेवाएं", href: "/services" },
+      { title: "Pakur Offices", hiTitle: "पाकुड़ ऑफिस", href: "/contact#locations" },
+      { title: "Talk to Us", hiTitle: "सलाह लें", href: "/contact" },
     ],
     legal: [
-      { title: "Privacy Policy", href: "/privacy-policy" },
-      { title: "Terms & Conditions", href: "/terms" },
+      { title: "Privacy Policy", hiTitle: "प्राइवेसी पॉलिसी", href: "/privacy-policy" },
+      { title: "Terms & Conditions", hiTitle: "नियम व शर्तें", href: "/terms" },
     ],
   },
 };
