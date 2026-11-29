@@ -1,5 +1,4 @@
 import type { MetadataRoute } from "next";
-import { getAllLocalAreas } from "@/config/local-areas";
 import { siteConfig } from "@/config/site";
 import { getAllServices } from "@/features/services/utils/get-service";
 
@@ -8,7 +7,6 @@ const LAST_UPDATED = new Date("2026-11-29T00:00:00.000Z");
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = siteConfig.url;
   const services = getAllServices();
-  const areas = getAllLocalAreas();
 
   const staticUrls: MetadataRoute.Sitemap = [
     {
@@ -19,12 +17,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${baseUrl}/services`,
-      lastModified: LAST_UPDATED,
-      changeFrequency: "weekly",
-      priority: 0.9,
-    },
-    {
-      url: `${baseUrl}/areas`,
       lastModified: LAST_UPDATED,
       changeFrequency: "weekly",
       priority: 0.9,
@@ -62,12 +54,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.85,
   }));
 
-  const areaUrls: MetadataRoute.Sitemap = areas.map((area) => ({
-    url: `${baseUrl}/areas/${area.slug}`,
-    lastModified: LAST_UPDATED,
-    changeFrequency: "monthly",
-    priority: 0.8,
-  }));
-
-  return [...staticUrls, ...serviceUrls, ...areaUrls];
+  return [...staticUrls, ...serviceUrls];
 }

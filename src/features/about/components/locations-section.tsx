@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { Container } from "@/components/layout/container";
 import { business } from "@/config/business";
-import { localAreas } from "@/config/local-areas";
 import { useLanguage } from "@/lib/i18n";
 import { googleBusinessProfile } from "../data/google-reviews";
 
@@ -67,31 +66,6 @@ export function LocationsSection() {
             >
               {business.displayPhone}
             </a>
-          </div>
-
-          <div className="space-y-3 border-t border-border pt-6">
-            <div className="flex items-center justify-between gap-2">
-              <p className="text-xs font-semibold uppercase tracking-wider text-muted">
-                {t("Nearby towns we serve", "आसपास के सेवा क्षेत्र")}
-              </p>
-              <Link
-                href="/areas"
-                className="text-xs font-semibold text-brand-900 hover:text-brand-700 underline underline-offset-4"
-              >
-                {t("All 13 areas", "सभी 13 क्षेत्र")}
-              </Link>
-            </div>
-            <div className="flex flex-wrap gap-2">
-              {localAreas.slice(0, 8).map((area) => (
-                <Link
-                  key={area.slug}
-                  href={`/areas/${area.slug}`}
-                  className="rounded-full border border-sage-200 bg-sage-50 px-3 py-1 text-xs font-medium text-brand-900 transition-colors hover:border-brand-700 hover:bg-sage-100"
-                >
-                  {t(area.name, area.hiName)}
-                </Link>
-              ))}
-            </div>
           </div>
         </div>
 

@@ -31,12 +31,6 @@ export function AboutPreview() {
               {t("Handled personally.", "हमारी सीधी ज़िम्मेदारी।")}
             </span>
           </h2>
-          <p className="mt-6 max-w-md text-base leading-relaxed text-muted sm:text-lg">
-            {t(
-              "Clean books, on-time returns, and plain advice—right here in Pakur.",
-              "साफ़ हिसाब, समय पर रिटर्न और आसान सलाह—पाकुड़ में आपके साथ।"
-            )}
-          </p>
 
           <div className="mt-9 sm:mt-12">
             <p className="text-2xl font-semibold tracking-tight text-foreground">

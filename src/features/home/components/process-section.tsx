@@ -54,12 +54,6 @@ export function ProcessSection() {
             <h2 id="process-heading" className="text-4xl font-semibold tracking-[-0.045em] text-foreground sm:text-5xl">
               {t("How we work", "हम कैसे काम करते हैं")}
             </h2>
-            <p className="mx-auto mt-4 max-w-md text-sm leading-relaxed text-muted sm:text-base">
-              {t(
-                "Four clear steps. You see every figure before anything goes online.",
-                "चार आसान कदम। आपकी मंज़ूरी के बिना कोई भी फाइलिंग नहीं होती।"
-              )}
-            </p>
           </div>
 
           <ol className={styles.timeline}>

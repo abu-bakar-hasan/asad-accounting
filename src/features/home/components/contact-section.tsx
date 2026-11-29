@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
 import { HugeiconsIcon } from "@hugeicons/react";
 import {
   Call02Icon,
@@ -34,10 +33,6 @@ export function ContactSection({ headingAs = "h2" }: { headingAs?: "h1" | "h2" }
           <SectionHeading
             as={headingAs}
             title={t("Talk to us directly", "सीधे हमसे बात करें")}
-            description={t(
-              "Need a GST number, ITR filing, or daily bookkeeping? Call, message on WhatsApp, or visit us in Pakur.",
-              "GST नंबर, ITR फाइलिंग या बही-खाते की ज़रूरत है? कॉल करें, WhatsApp भेजें या पाकुड़ ऑफिस आएं।"
-            )}
           />
 
           <div className="space-y-4 pt-2" id="locations">
@@ -102,12 +97,6 @@ export function ContactSection({ headingAs = "h2" }: { headingAs?: "h1" | "h2" }
                   >
                     {t("Google Profile", "Google प्रोफ़ाइल")}
                   </a>
-                  <Link
-                    href="/areas"
-                    className="underline underline-offset-4 hover:text-brand-700"
-                  >
-                    {t("Nearby Towns Served", "आसपास के सेवा क्षेत्र")}
-                  </Link>
                 </div>
               </div>
             </div>

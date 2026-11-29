@@ -70,7 +70,7 @@ export function HeroSection() {
       <Container className="relative">
         {/* Centered Introduction */}
         <div className="text-center max-w-4xl mx-auto mb-10 sm:mb-14 lg:mb-16">
-          <h1 className="text-4xl sm:text-5xl lg:text-[62px] font-bold tracking-tight leading-[1.12] mb-5 animate-hero-fade">
+          <h1 className="text-4xl sm:text-5xl lg:text-[62px] font-bold tracking-tight leading-[1.12] animate-hero-fade">
             <span className="text-brand-900 block sm:inline">
               {t("What can we help you ", "आज किस काम में ")}
             </span>
@@ -78,13 +78,6 @@ export function HeroSection() {
               {t("with today?", "मदद चाहिए?")}
             </span>
           </h1>
-
-          <p className="text-muted text-base sm:text-lg lg:text-xl font-normal leading-relaxed max-w-[650px] mx-auto animate-hero-delay-1">
-            {t(
-              "GST, income tax, daily books, and business setup—clear help in Pakur.",
-              "GST, इनकम टैक्स, बही-खाता और नया बिज़नेस रजिस्ट्रेशन—पाकुड़ में साफ़ और भरोसेमंद मदद।"
-            )}
-          </p>
         </div>
 
         {/* Asymmetric Service Canvas */}

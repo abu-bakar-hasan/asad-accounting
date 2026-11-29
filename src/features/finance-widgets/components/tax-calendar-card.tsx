@@ -84,12 +84,6 @@ export function TaxCalendarCard() {
             </>
           )}
         </h2>
-        <p className="mt-5 max-w-sm text-base leading-relaxed text-muted">
-          {t(
-            "Tap a highlighted date to see what is due.",
-            "तारीख चुनकर GST और टैक्स की आखिरी तारीख देखें।"
-          )}
-        </p>
         <div aria-label="Filter filing calendar" className="mt-8 flex flex-wrap gap-x-6 gap-y-3">
           {filters.map((item) => (
             <button

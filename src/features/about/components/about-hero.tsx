@@ -53,13 +53,6 @@ export function AboutHero() {
             </span>
           </h1>
 
-          <p className="mt-5 max-w-md text-base leading-relaxed text-muted sm:text-lg">
-            {t(
-              `Led by ${business.proprietor} (${business.qualification})—clean accounts, tax filing, and registrations in Pakur.`,
-              `${business.hiProprietor} (${business.qualification}) के मार्गदर्शन में—पाकुड़ में साफ़ हिसाब, टैक्स और रजिस्ट्रेशन।`
-            )}
-          </p>
-
           <dl className="mt-10 grid grid-cols-3 gap-4 border-t border-border pt-6">
             <div>
               <dt className="text-[11px] font-medium uppercase tracking-wider text-muted">

@@ -1,6 +1,5 @@
 import { business } from "@/config/business";
 import { siteConfig } from "@/config/site";
-import { localAreas } from "@/config/local-areas";
 import { googleBusinessProfile } from "@/features/about/data/google-reviews";
 import { getAllCategories, getAllServices } from "@/features/services/utils/get-service";
 
@@ -65,22 +64,12 @@ export function GET() {
 
   sections.push("## Regional & Neighbouring Town Coverage", "");
 
-  for (const area of localAreas) {
-    sections.push(`### ${area.name}, ${area.district} District, ${area.state}`);
-    sections.push(`URL: ${siteConfig.url}/areas/${area.slug}`);
-    sections.push(`PIN Code(s): ${area.pinCodes.join(", ")} | GST State Code: ${area.gstStateCode}`);
-    sections.push(`Distance & Access: ${area.distanceFromPakur} via ${area.travelRoute}`);
-    sections.push(`Overview: ${area.summary}`);
-    sections.push(`Local Economy Context: ${area.localEconomy}`);
-    sections.push("Key Compliance Focus:");
-    area.complianceFocus.forEach((item) => sections.push(`- ${item}`));
-    sections.push("Local FAQs:");
-    area.faqs.forEach((f) => {
-      sections.push(`- Q: ${f.question}`);
-      sections.push(`  A: ${f.answer}`);
-    });
-    sections.push("");
+  for (const area of business.serviceAreas) {
+    sections.push(
+      `- ${area.name} (${area.district} District, ${area.state}, GST State Code ${area.gstStateCode})`
+    );
   }
+  sections.push("");
 
   return new Response(sections.join("\n"), {
     headers: {

@@ -1,6 +1,5 @@
 import { business } from "@/config/business";
 import { siteConfig } from "@/config/site";
-import { localAreas } from "@/config/local-areas";
 import { googleBusinessProfile } from "@/features/about/data/google-reviews";
 import { getAllServices } from "@/features/services/utils/get-service";
 
@@ -26,22 +25,21 @@ export function GET() {
     "",
     "## Core Pages",
     `- [Home](${siteConfig.url}/): Overview, services, compliance process, tax calendar, and FAQs`,
-    `- [All Services](${siteConfig.url}/services): Complete 15-service directory across 6 practice areas`,
-    `- [Service Areas](${siteConfig.url}/areas): Coverage across Pakur District, Santhal Pargana (Jharkhand) & West Bengal Border Towns`,
+    `- [All Services](${siteConfig.url}/services): Complete ${services.length}-service directory across 6 practice areas`,
     `- [About Us](${siteConfig.url}/about): Proprietor credentials, Google reviews, and Pakur office map`,
     `- [Contact](${siteConfig.url}/contact): Callback form, WhatsApp, phone, and office visit details`,
     `- [Services & Scope Summary (Markdown)](${siteConfig.url}/services.md): Machine-readable service catalog and compliance deadlines`,
-    `- [Full Knowledge Bundle](${siteConfig.url}/llms-full.txt): Complete services, checklists, FAQs, and regional guides`,
+    `- [Full Knowledge Bundle](${siteConfig.url}/llms-full.txt): Complete services, checklists, FAQs, and regional coverage`,
     "",
     "## Individual Service Pages",
     ...services.map(
       (s) => `- [${s.title}](${siteConfig.url}/services/${s.slug}): ${s.shortDescription}`
     ),
     "",
-    "## Neighbouring Towns & Cities Served",
-    ...localAreas.map(
+    "## Towns & Cities Served",
+    ...business.serviceAreas.map(
       (area) =>
-        `- [${area.name}, ${area.state} (GST Code ${area.gstStateCode})](${siteConfig.url}/areas/${area.slug}): ${area.distanceFromPakur}. PIN: ${area.pinCodes.join(", ")}`
+        `- ${area.name}, ${area.district} District, ${area.state} (GST State Code ${area.gstStateCode})`
     ),
     "",
   ];

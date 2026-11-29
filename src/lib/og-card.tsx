@@ -1,7 +1,6 @@
 import { ImageResponse } from "next/og";
 import { business } from "@/config/business";
 import { siteConfig } from "@/config/site";
-import { getLocalAreaBySlug, localAreas } from "@/config/local-areas";
 import { googleBusinessProfile } from "@/features/about/data/google-reviews";
 import {
   getAllCategories,
@@ -442,49 +441,6 @@ export function renderServiceDetailOgImage(slug: string) {
   });
 }
 
-export function renderAreasHubOgImage() {
-  return createOgCardResponse({
-    eyebrow: `${localAreas.length} Neighbouring Towns · JH & WB`,
-    title: "Serving Pakur, Santhal Pargana & Border Bengal",
-    description:
-      "Walk-in consultations in Pakur plus fast WhatsApp GST, ITR, Tally & registration support for nearby towns.",
-    badge: "GST Code 20 & Code 19",
-    panelTitle: "Regional Coverage",
-    panelItems: [
-      { label: "Maheshpur · Hiranpur · Littipara", value: "Pakur" },
-      { label: "Amrapara · Pakuria", value: "Pakur" },
-      { label: "Barharwa · Sahibganj · Dumka · Godda", value: "Code 20" },
-      { label: "Farakka · Dhulian · Murarai · Rampurhat", value: "Code 19" },
-    ],
-    tone: "cream",
-  });
-}
-
-export function renderAreaDetailOgImage(slug: string) {
-  const area = getLocalAreaBySlug(slug);
-  if (!area) {
-    return renderAreasHubOgImage();
-  }
-
-  const recommended = area.recommendedServices
-    .map((s) => getServiceBySlug(s)?.title)
-    .filter((t): t is string => Boolean(t));
-
-  return createOgCardResponse({
-    eyebrow: `${area.district} District, ${area.state} · GST Code ${area.gstStateCode}`,
-    title: `Accounting, GST & Tax Services in ${area.name}`,
-    description: `${area.distanceFromPakur}. Walk-in support at Pakur Bus Stand or fast WhatsApp filing.`,
-    badge: `PIN ${area.pinCodes[0]}`,
-    panelTitle: `Coverage for ${area.name}`,
-    panelItems: [
-      { label: recommended[0] ?? "GST Registration & Returns", value: "Active" },
-      { label: recommended[1] ?? "Income Tax Return (ITR)", value: "Active" },
-      { label: recommended[2] ?? "Tally & CMA Loan Reports", value: "Active" },
-      { label: "Office + WhatsApp Filing", value: area.distanceFromPakur.replace("Approx. ", "") },
-    ],
-    tone: "forest",
-  });
-}
 
 export function renderAboutOgImage() {
   return createOgCardResponse({

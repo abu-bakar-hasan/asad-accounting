@@ -28,12 +28,6 @@ export function ServicesSection() {
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-foreground leading-[1.14]">
               {t("Services we handle", "हमारी प्रमुख सेवाएं")}
             </h2>
-            <p className="text-base sm:text-lg text-muted mt-2.5 sm:mt-3 leading-relaxed max-w-[650px]">
-              {t(
-                "Monthly tax filings, daily books, or new company setup—pick what you need.",
-                "महीने की टैक्स फाइलिंग हो, बही-खाता या नया रजिस्ट्रेशन—जो काम हो, यहाँ चुनें।"
-              )}
-            </p>
           </div>
 
           {/* See All Services Link */}

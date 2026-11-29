@@ -1,6 +1,5 @@
 import { business } from "@/config/business";
 import { siteConfig } from "@/config/site";
-import { localAreas, type LocalArea } from "@/config/local-areas";
 import { googleBusinessProfile } from "@/features/about/data/google-reviews";
 import { getAllServices } from "@/features/services/utils/get-service";
 import type { Service, ServiceCategory } from "@/features/services/types/service";
@@ -68,26 +67,15 @@ export function buildProprietorSchema() {
 export function buildLocalBusinessSchema(options?: { includeCatalog?: boolean; includeReviews?: boolean }) {
   const allServices = getAllServices();
 
-  const areaServed = [
-    {
-      "@type": "City",
-      name: business.address.city,
-      containedInPlace: {
-        "@type": "State",
-        name: business.address.state,
-        containedInPlace: { "@type": "Country", name: "India" },
-      },
+  const areaServed = business.serviceAreas.map((area) => ({
+    "@type": "City",
+    name: area.name,
+    containedInPlace: {
+      "@type": "State",
+      name: area.state,
+      containedInPlace: { "@type": "Country", name: "India" },
     },
-    ...localAreas.map((area) => ({
-      "@type": "City",
-      name: area.name,
-      containedInPlace: {
-        "@type": "State",
-        name: area.state,
-        containedInPlace: { "@type": "Country", name: "India" },
-      },
-    })),
-  ];
+  }));
 
   const base: Record<string, unknown> = {
     "@type": ["AccountingService", "ProfessionalService"],
@@ -287,10 +275,7 @@ export function buildServiceDetailGraph(service: Service, category?: ServiceCate
       description: service.description,
       url: pageUrl,
       provider: { "@id": ORG_ID },
-      areaServed: [
-        { "@type": "City", name: "Pakur" },
-        ...localAreas.map((area) => ({ "@type": "City", name: area.name })),
-      ],
+      areaServed: business.serviceAreas.map((area) => ({ "@type": "City", name: area.name })),
       availableChannel: {
         "@type": "ServiceChannel",
         serviceLocation: {
@@ -380,90 +365,6 @@ export function buildContactPageGraph() {
           { name: "Home", path: "/" },
           { name: "Contact", path: "/contact" },
         ],
-        pageUrl
-      ),
-    ],
-  };
-}
-
-export function buildAreasHubGraph(areas: LocalArea[]) {
-  const pageUrl = absoluteUrl("/areas");
-  return {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "CollectionPage",
-        "@id": `${pageUrl}#webpage`,
-        url: pageUrl,
-        name: `Service Areas Across Pakur, Santhal Pargana & Border West Bengal | ${business.name}`,
-        description:
-          "Accounting, GST, ITR, CMA reports, and registration services across Pakur blocks (Maheshpur, Hiranpur, Littipara, Amrapara, Pakuria), Barharwa, Sahibganj, Dumka, Godda, Farakka, Dhulian, Murarai & Rampurhat.",
-        isPartOf: { "@id": WEBSITE_ID },
-        about: { "@id": ORG_ID },
-      },
-      {
-        "@type": "ItemList",
-        "@id": `${pageUrl}#arealist`,
-        numberOfItems: areas.length,
-        itemListElement: areas.map((area, index) => ({
-          "@type": "ListItem",
-          position: index + 1,
-          name: `${area.name}, ${area.state}`,
-          url: absoluteUrl(`/areas/${area.slug}`),
-        })),
-      },
-      buildBreadcrumbSchema(
-        [
-          { name: "Home", path: "/" },
-          { name: "Service Areas", path: "/areas" },
-        ],
-        pageUrl
-      ),
-    ],
-  };
-}
-
-export function buildAreaDetailGraph(area: LocalArea) {
-  const pageUrl = absoluteUrl(`/areas/${area.slug}`);
-  return {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "WebPage",
-        "@id": `${pageUrl}#webpage`,
-        url: pageUrl,
-        name: area.seoTitle,
-        description: area.seoDescription,
-        isPartOf: { "@id": WEBSITE_ID },
-        mainEntity: { "@id": `${pageUrl}#service` },
-      },
-      {
-        "@type": "Service",
-        "@id": `${pageUrl}#service`,
-        name: `Accounting, GST & Tax Consultancy in ${area.name}, ${area.state}`,
-        serviceType: "Accounting, Taxation, Registration & Tender Consultancy",
-        description: area.summary,
-        url: pageUrl,
-        provider: { "@id": ORG_ID },
-        areaServed: {
-          "@type": "City",
-          name: area.name,
-          containedInPlace: {
-            "@type": "AdministrativeArea",
-            name: `${area.district}, ${area.state}`,
-          },
-        },
-      },
-      buildBreadcrumbSchema(
-        [
-          { name: "Home", path: "/" },
-          { name: "Service Areas", path: "/areas" },
-          { name: `${area.name}, ${area.state}`, path: `/areas/${area.slug}` },
-        ],
-        pageUrl
-      ),
-      buildFaqSchema(
-        area.faqs.map((faq) => ({ question: faq.question, answer: faq.answer })),
         pageUrl
       ),
     ],

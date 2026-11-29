@@ -62,4 +62,20 @@ export const business = {
     "Details on this site are a general guide. Scope, timeline, and fees are confirmed directly with Md Asad Ansari before work starts.",
   hiDisclaimer:
     "इस वेबसाइट की जानकारी सामान्य मार्गदर्शन के लिए है। काम शुरू करने से पहले समय, नियम और फीस की पुष्टि सीधे मो. असद अंसारी से होती है।",
+  serviceAreas: [
+    { name: "Pakur", district: "Pakur", state: "Jharkhand", gstStateCode: "20" },
+    { name: "Maheshpur", district: "Pakur", state: "Jharkhand", gstStateCode: "20" },
+    { name: "Hiranpur", district: "Pakur", state: "Jharkhand", gstStateCode: "20" },
+    { name: "Littipara", district: "Pakur", state: "Jharkhand", gstStateCode: "20" },
+    { name: "Amrapara", district: "Pakur", state: "Jharkhand", gstStateCode: "20" },
+    { name: "Pakuria", district: "Pakur", state: "Jharkhand", gstStateCode: "20" },
+    { name: "Barharwa", district: "Sahibganj", state: "Jharkhand", gstStateCode: "20" },
+    { name: "Sahibganj", district: "Sahibganj", state: "Jharkhand", gstStateCode: "20" },
+    { name: "Dumka", district: "Dumka", state: "Jharkhand", gstStateCode: "20" },
+    { name: "Godda", district: "Godda", state: "Jharkhand", gstStateCode: "20" },
+    { name: "Farakka", district: "Murshidabad", state: "West Bengal", gstStateCode: "19" },
+    { name: "Dhulian", district: "Murshidabad", state: "West Bengal", gstStateCode: "19" },
+    { name: "Murarai", district: "Birbhum", state: "West Bengal", gstStateCode: "19" },
+    { name: "Rampurhat", district: "Birbhum", state: "West Bengal", gstStateCode: "19" },
+  ],
 };

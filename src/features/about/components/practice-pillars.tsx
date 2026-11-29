@@ -19,9 +19,6 @@ export function PracticePillars() {
               {t("Built for clarity.", "साफ़ और आसान तरीका।")}
             </h2>
           </div>
-          <p className="max-w-xs text-sm leading-relaxed text-muted sm:text-base">
-            {t("Plain answers without portal confusion.", "बिना उलझन के सीधी और सही सलाह।")}
-          </p>
         </div>
 
         <div className="grid grid-cols-1 gap-5 sm:gap-6 md:grid-cols-3">

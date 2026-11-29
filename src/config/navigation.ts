@@ -15,7 +15,6 @@ export const navigationConfig: {
   mainNav: [
     { title: "Home", hiTitle: "होम", href: "/" },
     { title: "Services", hiTitle: "सेवाएं", href: "/services" },
-    { title: "Service Areas", hiTitle: "सेवा क्षेत्र", href: "/areas" },
     { title: "About", hiTitle: "हमारे बारे में", href: "/about" },
     { title: "Contact", hiTitle: "संपर्क", href: "/contact" },
   ],
@@ -32,7 +31,6 @@ export const navigationConfig: {
     company: [
       { title: "About Md Asad Ansari", hiTitle: "मो. असद अंसारी", href: "/about" },
       { title: "All Services", hiTitle: "सभी सेवाएं", href: "/services" },
-      { title: "Service Areas & Nearby Towns", hiTitle: "आसपास के शहर व ब्लॉक", href: "/areas" },
       { title: "Pakur Offices", hiTitle: "पाकुड़ ऑफिस", href: "/contact#locations" },
       { title: "Talk to Us", hiTitle: "सलाह लें", href: "/contact" },
     ],
