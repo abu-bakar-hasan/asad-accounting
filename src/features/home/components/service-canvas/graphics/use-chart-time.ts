@@ -42,7 +42,11 @@ export function useChartTime() {
 
 // An upward trend with visible rises and dips; the camera follows the trend.
 export function chartGrowth(time: number) {
-  return time * 3.5 + Math.sin(time * .74) * 15 + Math.sin(time * 1.63) * 7;
+  // Deterministic variation keeps SSR stable and avoids an obvious repeating wave.
+  const seed = Math.sin(time * 127.1 + 311.7) * 43758.5453;
+  const detail = (seed - Math.floor(seed) - .5) * 8;
+  return time * 3.5 + Math.sin(time * .43) * 12
+    + Math.sin(time * 1.17 + .8) * 7 + Math.sin(time * 2.31) * 3 + detail;
 }
 
 export function sampledGrowth(time: number, step = 1) {

@@ -18,7 +18,7 @@ export function ServicesSection() {
   const { t } = useLanguage();
 
   return (
-    <section id="services" className="relative overflow-hidden py-20 lg:py-28 bg-background">
+    <section id="services" className="relative overflow-hidden pb-20 lg:pb-28 bg-background">
       <div aria-hidden="true" className="pointer-events-none absolute -right-48 -top-64 h-96 w-[700px] rounded-[50%] bg-sage-100/60 rotate-12" />
       <Container className="relative space-y-10 sm:space-y-12">
         {/* Section Introduction */}

@@ -3,6 +3,7 @@
 import { useState, useEffect, useRef } from "react";
 import type { CSSProperties } from "react";
 import Link from "next/link";
+import Script from "next/script";
 import { usePathname } from "next/navigation";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { Call02Icon, Menu01Icon, Cancel01Icon } from "@hugeicons/core-free-icons";
@@ -12,6 +13,16 @@ import { useLanguage } from "@/lib/i18n";
 import { AsadLogo } from "./logo";
 import { Container } from "./container";
 import styles from "./header.module.css";
+
+declare global {
+  interface Window {
+    liquidGlass?: (element: HTMLElement, options?: Record<string, number>) => {
+      supported: boolean;
+      refresh: () => void;
+      destroy: () => void;
+    };
+  }
+}
 
 function LanguageSwitch() {
   const { lang, setLanguage } = useLanguage();
@@ -54,7 +65,9 @@ function LanguageSwitch() {
 
 export function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [scrollHidden, setScrollHidden] = useState(false);
+
+  const [glassReady, setGlassReady] = useState(false);
+  const glassSurface = useRef<HTMLDivElement>(null);
   const pathname = usePathname();
   const { lang, t } = useLanguage();
   const header = useRef<HTMLElement>(null);
@@ -62,35 +75,15 @@ export function Header() {
   const menu = useRef<HTMLElement>(null);
 
   useEffect(() => {
-    let previousY = Math.max(0, window.scrollY);
-    let travel = 0;
-    let direction = 0;
-    const onScroll = () => {
-      const maxY = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
-      const y = Math.min(maxY, Math.max(0, window.scrollY));
-      const delta = y - previousY;
-      previousY = y;
-      if (mobileMenuOpen || y < 100) {
-        travel = 0;
-        setScrollHidden(false);
-        return;
-      }
-      if (!delta) return;
-      const nextDirection = Math.sign(delta);
-      travel = nextDirection === direction ? travel + Math.abs(delta) : Math.abs(delta);
-      direction = nextDirection;
-      // Ignore tiny trackpad movements to avoid flickering between states.
-      if (travel >= (direction > 0 ? 16 : 8)) {
-        const focused = document.activeElement;
-        const keyboardFocusInHeader = focused instanceof HTMLElement
-          && header.current?.contains(focused)
-          && focused.matches(":focus-visible");
-        setScrollHidden(direction > 0 && !keyboardFocusInHeader);
-      }
-    };
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, [mobileMenuOpen, pathname]);
+    if (!glassReady || !glassSurface.current || !window.liquidGlass) return;
+    const glass = window.liquidGlass(glassSurface.current, {
+      scale: -60, chroma: 3, border: .12, mapBlur: 8,
+      blur: 3, saturate: 1.25, radius: 32, fallbackBlur: 12,
+    });
+    return () => glass.destroy();
+  }, [glassReady]);
+
+
 
   useEffect(() => {
     if (!mobileMenuOpen) return;
@@ -128,25 +121,26 @@ export function Header() {
   return (
     <header
       ref={header}
-      data-scroll-hidden={scrollHidden && !mobileMenuOpen}
-      onFocusCapture={() => setScrollHidden(false)}
+
+
       role={mobileMenuOpen ? "dialog" : undefined}
       aria-modal={mobileMenuOpen ? true : undefined}
       aria-label={mobileMenuOpen ? "Site navigation" : undefined}
-      className={`${styles.header} pointer-events-none sticky top-0 z-50 flex h-20 items-center sm:h-[88px] lg:block lg:h-auto lg:py-5 ${mobileMenuOpen ? "bg-background" : ""}`}
+      className={`pointer-events-none sticky top-0 z-50 flex h-[72px] items-center sm:h-20 lg:block lg:h-auto lg:py-4 ${mobileMenuOpen ? "bg-background" : ""}`}
     >
-      <Container className="relative w-full"><div className="pointer-events-auto flex w-full items-center justify-between gap-3 rounded-full border border-sage-200 bg-white/95 py-2 pl-4 pr-2 shadow-[0_4px_24px_rgba(16,45,32,0.07)] backdrop-blur-xl lg:grid lg:grid-cols-[1fr_auto_1fr] lg:gap-4 lg:pl-6">
+      <Script src="/vendor/liquid-glass.js" strategy="afterInteractive" onReady={() => setGlassReady(true)} />
+      <Container className="relative w-full"><div ref={glassSurface} className={`${styles.glass} pointer-events-auto flex w-full items-center justify-between gap-3 rounded-full py-1.5 pl-4 pr-2 lg:grid lg:grid-cols-[1fr_auto_1fr] lg:gap-4 lg:pl-6`}>
         <Link href="/" onClick={() => setMobileMenuOpen(false)} className="pointer-events-auto flex w-fit items-center gap-2 sm:gap-3 shrink-0 rounded-sm py-1 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-800">
-          <AsadLogo className="hidden h-auto w-[190px] lg:block" />
-          <AsadLogo variant="mark" className="h-10 w-auto lg:hidden" />
+          <AsadLogo className="hidden h-auto w-[170px] lg:block" />
+          <AsadLogo variant="mark" className="h-9 w-auto lg:hidden" />
           <div className="lg:hidden">
-            <span className="text-xl font-bold tracking-tight text-foreground block leading-tight">ASAD</span>
+            <span className={styles.wordmark}>ASAD</span>
           </div>
         </Link>
 
         <nav aria-label="Main navigation" className="hidden items-center gap-1 text-sm font-medium lg:flex">
           {navigationConfig.mainNav.map(link => (
-            <Link key={link.href} href={link.href} aria-current={isActive(link.href) ? "page" : undefined} className={`rounded-full px-4 py-2.5 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-800 ${isActive(link.href) ? "bg-sage-100 text-brand-800 font-semibold" : "text-foreground hover:bg-sage-50 hover:text-brand-800"}`}>
+            <Link key={link.href} href={link.href} aria-current={isActive(link.href) ? "page" : undefined} className={`${styles.navButton} rounded-full px-4 py-2.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-800`}>
               {lang === "hi" ? link.hiTitle : link.title}
             </Link>
           ))}
@@ -154,7 +148,7 @@ export function Header() {
 
         <div className="pointer-events-auto flex items-center gap-2 justify-self-end shrink-0">
           <LanguageSwitch />
-          <a href={`tel:${business.phone}`} className="hidden lg:inline-flex bg-brand-800 hover:bg-brand-900 text-white font-medium h-11 px-5 rounded-full items-center justify-center gap-2 text-sm shadow-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-800" aria-label={t(`Call ASAD Accounting at ${business.displayPhone}`, `असद अकाउंटिंग को कॉल करें ${business.displayPhone}`)}>
+          <a href={`tel:${business.phone}`} className="hidden lg:inline-flex bg-brand-800 hover:bg-brand-900 text-white font-medium h-10 px-5 rounded-full items-center justify-center gap-2 text-sm shadow-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-800" aria-label={t(`Call ASAD Accounting at ${business.displayPhone}`, `असद अकाउंटिंग को कॉल करें ${business.displayPhone}`)}>
             <HugeiconsIcon icon={Call02Icon} size={16} />
             <span>{business.displayPhone}</span>
           </a>
@@ -165,7 +159,7 @@ export function Header() {
       </div></Container>
 
       {mobileMenuOpen && (
-        <nav ref={menu} id="mobile-navigation" aria-label="Mobile and tablet navigation" className={`${styles.panel} pointer-events-auto fixed inset-x-0 top-20 h-[calc(100dvh-80px)] sm:top-[88px] sm:h-[calc(100dvh-88px)] lg:hidden overflow-y-auto overscroll-contain bg-background pb-[max(2rem,env(safe-area-inset-bottom))]`}>
+        <nav ref={menu} id="mobile-navigation" aria-label="Mobile and tablet navigation" className={`${styles.panel} pointer-events-auto fixed inset-x-0 top-[72px] h-[calc(100dvh-72px)] sm:top-20 sm:h-[calc(100dvh-80px)] lg:hidden overflow-y-auto overscroll-contain bg-background pb-[max(2rem,env(safe-area-inset-bottom))]`}>
           <Container className="flex min-h-full flex-col justify-center py-10 sm:py-14">
             <ul className="flex flex-col gap-5 sm:gap-7">
               {navigationConfig.mainNav.map((link, index) => (

@@ -1,0 +1,130 @@
+.dominant {
+  isolation: isolate;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 100% 0%, rgba(91, 166, 102, .5), transparent 58%),
+    radial-gradient(ellipse at 10% 95%, rgba(40, 122, 69, .4), transparent 55%),
+    linear-gradient(145deg, #205b3b 0%, #123e2a 48%, #09291e 100%);
+}
+
+.dominant::before,
+.dominant::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  border-radius: 50%;
+  transform: rotate(28deg);
+}
+
+.dominant::before {
+  width: 115%;
+  height: 48%;
+  top: -27%;
+  right: -40%;
+  background: linear-gradient(150deg, rgba(145, 203, 124, .38), rgba(45, 132, 73, .12) 75%);
+  border-bottom: 1px solid rgba(197, 217, 194, .16);
+  box-shadow: 0 18px 50px rgba(5, 32, 20, .16);
+}
+
+.dominant::after {
+  width: 130%;
+  height: 60%;
+  top: -23%;
+  right: -67%;
+  background: linear-gradient(160deg, rgba(133, 192, 111, .15), rgba(22, 83, 48, .08));
+  border-bottom: 1px solid rgba(197, 217, 194, .1);
+}
+
+.dominant:focus-visible {
+  outline: 2px solid var(--color-brand-800);
+  outline-offset: 4px;
+}
+
+.card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, .85);
+  box-shadow: 0 12px 28px -14px rgba(23, 69, 45, .22), inset 0 1px 0 rgba(255, 255, 255, .6);
+  background: radial-gradient(ellipse at 20% 0%, var(--light), transparent 75%), var(--base);
+}
+
+.card::before,
+.card::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  border-radius: 50%;
+}
+
+.card::before {
+  width: 125%;
+  height: 85%;
+  right: -34%;
+  bottom: -50%;
+  transform: rotate(-16deg);
+  background: linear-gradient(115deg, var(--curve), var(--curve-end));
+}
+
+.card::after {
+  width: 85%;
+  height: 110%;
+  right: -47%;
+  top: -35%;
+  border: 1px solid rgba(255, 255, 255, .45);
+  background: linear-gradient(155deg, rgba(255, 255, 255, .25), transparent 75%);
+}
+
+.card:focus-visible {
+  outline: 2px solid var(--color-brand-800);
+  outline-offset: 4px;
+}
+
+.tax {
+  --light: #edf7f1;
+  --base: #dceee4;
+  --curve: #c1dfcf;
+  --curve-end: #a9ceba;
+}
+
+.registration {
+  --light: #faf6e9;
+  --base: #eeeeda;
+  --curve: #dce2ba;
+  --curve-end: #c5d5ac;
+}
+
+.registration::before {
+  right: -23%;
+  bottom: -55%;
+  transform: rotate(-9deg);
+}
+
+.accounting {
+  --light: #eff5e9;
+  --base: #deead7;
+  --curve: #c1d8b9;
+  --curve-end: #abcba7;
+}
+
+.accounting::before {
+  width: 150%;
+  right: -45%;
+  bottom: -48%;
+  transform: rotate(-21deg);
+}
+
+.tender {
+  --light: #eff5f5;
+  --base: #dce8e9;
+  --curve: #c7d9da;
+  --curve-end: #afc8c9;
+}
+
+.tender::before {
+  right: -20%;
+  bottom: -57%;
+  transform: rotate(-8deg);
+}

@@ -1,6 +1,8 @@
 "use client";
 
 import Link from "next/link";
+import { HugeiconsIcon } from "@hugeicons/react";
+import { ArrowUpRight01Icon } from "@hugeicons/core-free-icons";
 import { business } from "@/config/business";
 import { navigationConfig } from "@/config/navigation";
 import { useLanguage } from "@/lib/i18n";
@@ -112,6 +114,25 @@ export function Footer() {
               {t(business.disclaimer, business.hiDisclaimer)}
             </p>
           </div>
+        </div>
+
+        <div className="mx-auto my-8 flex max-w-3xl items-center gap-4 sm:my-10 sm:gap-8">
+          <span aria-hidden="true" className="h-px min-w-4 flex-1 bg-gradient-to-r from-transparent to-sage-500" />
+          <div className="shrink-0 text-center">
+            <p className="mb-2 text-[9px] font-semibold uppercase tracking-[0.2em] text-brand-900/65 sm:text-[11px] sm:tracking-[0.24em]">
+              Designed &amp; developed by
+            </p>
+            <a
+              href="https://abubakarhasan.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group inline-flex items-center gap-2 rounded-sm text-2xl font-bold tracking-tight text-brand-900 transition-colors hover:text-brand-800 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-800 sm:gap-3 sm:text-3xl"
+            >
+              Abu Bakar
+              <HugeiconsIcon icon={ArrowUpRight01Icon} size={26} aria-hidden="true" className="transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-focus-visible:translate-x-0.5 group-focus-visible:-translate-y-0.5 motion-reduce:transform-none motion-reduce:transition-none" />
+            </a>
+          </div>
+          <span aria-hidden="true" className="h-px min-w-4 flex-1 bg-gradient-to-l from-transparent to-sage-500" />
         </div>
 
         <div aria-hidden="true" className="pointer-events-none -mb-[4%] mt-4 select-none sm:mt-6">
