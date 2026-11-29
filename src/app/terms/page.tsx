@@ -1,11 +1,16 @@
 import type { Metadata } from "next";
+import { JsonLd } from "@/components/shared/json-ld";
 import { LegalPageView, type LegalSectionItem } from "@/components/shared/legal-page-view";
 import { business } from "@/config/business";
+import { createPageMetadata } from "@/lib/metadata";
+import { buildSimplePageBreadcrumbGraph } from "@/lib/structured-data";
 
-export const metadata: Metadata = {
-  title: `Terms & Conditions — ${business.name}`,
-  description: `Simple terms for working with ${business.name}.`,
-};
+export const metadata: Metadata = createPageMetadata({
+  title: "Terms & Conditions",
+  description: `Simple terms of engagement for GST, ITR, accounting, and registration services with ${business.name} in Pakur.`,
+  path: "/terms",
+  includeFallbackOgImage: true,
+});
 
 const sections: LegalSectionItem[] = [
   {
@@ -35,15 +40,20 @@ const sections: LegalSectionItem[] = [
 ];
 
 export default function TermsPage() {
+  const schema = buildSimplePageBreadcrumbGraph("Terms & Conditions", "/terms");
+
   return (
-    <LegalPageView
-      title="Terms & Conditions"
-      hiTitle="नियम व शर्तें"
-      updatedLabel="Last updated: 2026"
-      hiUpdatedLabel="अंतिम अपडेट: 2026"
-      intro={`When you work with ${business.name} for tax, accounting, or registration help, these simple terms apply.`}
-      hiIntro={`टैक्स, अकाउंटिंग या रजिस्ट्रेशन के काम के लिए ${business.hiName} से जुड़ने पर ये सामान्य नियम लागू होते हैं।`}
-      sections={sections}
-    />
+    <>
+      <JsonLd data={schema} />
+      <LegalPageView
+        title="Terms & Conditions"
+        hiTitle="नियम व शर्तें"
+        updatedLabel="Last updated: 2026"
+        hiUpdatedLabel="अंतिम अपडेट: 2026"
+        intro={`When you work with ${business.name} for tax, accounting, or registration help, these simple terms apply.`}
+        hiIntro={`टैक्स, अकाउंटिंग या रजिस्ट्रेशन के काम के लिए ${business.hiName} से जुड़ने पर ये सामान्य नियम लागू होते हैं।`}
+        sections={sections}
+      />
+    </>
   );
 }

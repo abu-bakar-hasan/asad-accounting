@@ -1,3 +1,5 @@
+import { business } from "@/config/business";
+
 export interface GoogleReview {
   id: string;
   author: string;
@@ -19,27 +21,31 @@ export interface RatingBreakdownItem {
 
 export const googleBusinessProfile = {
   name: "ASAD ACCOUNTING & TAX SOLUTION",
-  category: "Financial consultant",
-  hiCategory: "वित्तीय सलाहकार",
+  category: business.category,
+  hiCategory: business.hiCategory,
   locationLabel: "Pakur, Jharkhand",
   hiLocationLabel: "पाकुड़, झारखंड",
-  profileUrl: "https://share.google/0ROH5993JMeAJ6yHL",
+  profileUrl: business.googleBusinessProfileUrl,
+  mapsUrl: business.googleMapsUrl,
+  kgmid: business.kgmid,
+  cid: business.cid,
+  coordinates: business.geo,
   rating: 5.0,
-  totalReviews: 5,
-  hoursSummary: "Mon – Sat · 10:00 AM – 8:30 PM",
-  hiHoursSummary: "सोम – शनि · सुबह 10:00 – रात 8:30",
-  closedDay: "Closed Sunday",
-  hiClosedDay: "रविवार बंद",
+  totalReviews: 6,
+  hoursSummary: business.hours.summary,
+  hiHoursSummary: business.hours.hiSummary,
+  closedDay: business.hours.closedDay,
+  hiClosedDay: business.hours.hiClosedDay,
   breakdown: [
-    { stars: 5, count: 5 },
+    { stars: 5, count: 6 },
     { stars: 4, count: 0 },
     { stars: 3, count: 0 },
     { stars: 2, count: 0 },
     { stars: 1, count: 0 },
   ] satisfies RatingBreakdownItem[],
   highlightTags: [
-    { en: "Reasonable price", hi: "सही फीस" },
     { en: "Clear communication", hi: "साफ़ बातचीत" },
+    { en: "Reasonable price", hi: "सही फीस" },
     { en: "Friendly environment", hi: "अच्छा व्यवहार" },
   ],
   reviews: [

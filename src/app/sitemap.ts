@@ -1,56 +1,73 @@
 import type { MetadataRoute } from "next";
-import { getAllServices } from "@/features/services/utils/get-service";
+import { getAllLocalAreas } from "@/config/local-areas";
 import { siteConfig } from "@/config/site";
+import { getAllServices } from "@/features/services/utils/get-service";
+
+const LAST_UPDATED = new Date("2026-11-29T00:00:00.000Z");
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = siteConfig.url;
   const services = getAllServices();
-
-  const serviceUrls: MetadataRoute.Sitemap = services.map((service) => ({
-    url: `${baseUrl}/services/${service.slug}`,
-    lastModified: new Date("2026-01-01"),
-    changeFrequency: "monthly" as const,
-    priority: 0.8,
-  }));
+  const areas = getAllLocalAreas();
 
   const staticUrls: MetadataRoute.Sitemap = [
     {
       url: baseUrl,
-      lastModified: new Date("2026-01-01"),
-      changeFrequency: "weekly" as const,
+      lastModified: LAST_UPDATED,
+      changeFrequency: "weekly",
       priority: 1.0,
     },
     {
       url: `${baseUrl}/services`,
-      lastModified: new Date("2026-01-01"),
-      changeFrequency: "weekly" as const,
+      lastModified: LAST_UPDATED,
+      changeFrequency: "weekly",
+      priority: 0.9,
+    },
+    {
+      url: `${baseUrl}/areas`,
+      lastModified: LAST_UPDATED,
+      changeFrequency: "weekly",
       priority: 0.9,
     },
     {
       url: `${baseUrl}/about`,
-      lastModified: new Date("2026-01-01"),
-      changeFrequency: "monthly" as const,
-      priority: 0.7,
+      lastModified: LAST_UPDATED,
+      changeFrequency: "monthly",
+      priority: 0.8,
     },
     {
       url: `${baseUrl}/contact`,
-      lastModified: new Date("2026-01-01"),
-      changeFrequency: "monthly" as const,
-      priority: 0.7,
+      lastModified: LAST_UPDATED,
+      changeFrequency: "monthly",
+      priority: 0.8,
     },
     {
       url: `${baseUrl}/privacy-policy`,
-      lastModified: new Date("2026-01-01"),
-      changeFrequency: "yearly" as const,
+      lastModified: LAST_UPDATED,
+      changeFrequency: "yearly",
       priority: 0.3,
     },
     {
       url: `${baseUrl}/terms`,
-      lastModified: new Date("2026-01-01"),
-      changeFrequency: "yearly" as const,
+      lastModified: LAST_UPDATED,
+      changeFrequency: "yearly",
       priority: 0.3,
     },
   ];
 
-  return [...staticUrls, ...serviceUrls];
+  const serviceUrls: MetadataRoute.Sitemap = services.map((service) => ({
+    url: `${baseUrl}/services/${service.slug}`,
+    lastModified: LAST_UPDATED,
+    changeFrequency: "monthly",
+    priority: 0.85,
+  }));
+
+  const areaUrls: MetadataRoute.Sitemap = areas.map((area) => ({
+    url: `${baseUrl}/areas/${area.slug}`,
+    lastModified: LAST_UPDATED,
+    changeFrequency: "monthly",
+    priority: 0.8,
+  }));
+
+  return [...staticUrls, ...serviceUrls, ...areaUrls];
 }

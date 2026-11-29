@@ -39,11 +39,11 @@ export const categories: ServiceCategory[] = [
   },
   {
     id: "legal",
-    name: "PF & ESI",
-    description: "Staff PF and ESI registration and monthly returns.",
+    name: "Legal & Compliance",
+    description: "PF and ESI, deed writing, and other business compliance support.",
     hi: {
-      name: "PF और ESI",
-      description: "कर्मचारियों के PF व ESI रजिस्ट्रेशन और मासिक फाइलिंग।",
+      name: "कानूनी अनुपालन",
+      description: "PF और ESI, डीड लेखन और अन्य व्यावसायिक अनुपालन में सहायता।",
     },
   },
   {

@@ -37,6 +37,7 @@ export function LegalPageView({
     <main className="py-16">
       <Container className="space-y-8 max-w-3xl">
         <SectionHeading
+          as="h1"
           title={t(title, hiTitle)}
           description={t(updatedLabel, hiUpdatedLabel)}
         />
@@ -46,9 +47,9 @@ export function LegalPageView({
 
           {sections.map((section) => (
             <div key={section.heading} className="space-y-2">
-              <h3 className="text-base font-bold text-foreground">
+              <h2 className="text-base font-bold text-foreground">
                 {isHi ? section.hiHeading : section.heading}
-              </h3>
+              </h2>
               <p>{isHi ? section.hiBody : section.body}</p>
             </div>
           ))}

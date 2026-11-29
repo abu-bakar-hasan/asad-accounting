@@ -10,6 +10,45 @@ export function ServiceVisual({ service }: { service: Service }) {
   const green = `url(#${id}-green)`;
   const check = <path d="m-10 0 7 7 14-16" stroke="#17452D" strokeWidth="4" fill="none" />;
   const scenes: Record<string, ReactNode> = {
+    "professional-tax": <>
+      <rect x="72" y="36" width="148" height="146" rx="9" fill={paper} />
+      <path d="M93 64h63M93 80h102M93 97h75" />
+      <rect x="91" y="119" width="58" height="43" rx="5" fill="#C5D9C2" />
+      <path d="M105 132h30M105 146h20" />
+      <circle cx="214" cy="146" r="32" fill={green} />
+      <text x="196" y="153" fill="#17452D" stroke="none" fontSize="20" fontWeight="700">PT</text>
+    </>,
+    "pan-services": <>
+      <rect x="50" y="55" width="220" height="125" rx="12" fill={paper} />
+      <path d="M51 85h218" /><text x="67" y="76" fill="#17452D" stroke="none" fontSize="15" fontWeight="700">PAN</text>
+      <circle cx="91" cy="116" r="13" fill="#A5BCA5" />
+      <path d="M70 155v-8a21 21 0 0 1 42 0v8" fill="#C5D9C2" />
+      <path d="M133 109h107M133 126h82M133 149h97" />
+    </>,
+    "government-contractor-license": <>
+      <rect x="134" y="35" width="107" height="145" rx="7" fill={paper} />
+      <path d="M153 61h68M153 78h52M153 95h68" />
+      <path d="M59 132v-16a47 47 0 0 1 94 0v16M49 132h114v16H49Z" fill="#C5D9C2" />
+      <path d="M106 70v50M79 82l-3 39M133 82l3 39" />
+      <circle cx="223" cy="152" r="27" fill={green} /><g transform="translate(223 152)">{check}</g>
+    </>,
+    "deed-writing": <>
+      <path d="M70 34h147v139H70Z" fill={paper} />
+      <path d="M91 61h104M91 81h104M91 101h71M91 142q12-24 17-7t21-5 22 6" />
+      <path d="m185 143 47-82 13 8-47 82-20 13Z" fill={green} />
+      <path d="m185 143 13 8M178 164l4-10" />
+    </>,
+    "other-legal-compliances": <>
+      <rect x="69" y="33" width="144" height="151" rx="8" fill={paper} />
+      {[65, 99, 133].map(y => <g key={y}><rect x="88" y={y} width="17" height="17" rx="3" fill="#C5D9C2" /><path d={`M115 ${y+8}h68`} /></g>)}
+      <path d="m223 101 35 13v30q0 26-35 44-35-18-35-44v-30Z" fill={green} /><g transform="translate(223 143)">{check}</g>
+    </>,
+    "e-anudaan-fpo-darpan": <>
+      <rect x="58" y="40" width="204" height="135" rx="9" fill={paper} />
+      <path d="M59 66h202M76 54h3m10 0h3m10 0h3M85 92h65M85 109h49M85 142h78" />
+      <circle cx="218" cy="143" r="34" fill={green} />
+      <path d="M218 163v-40m0 18q-22-1-19-18 20 0 19 18m0 9q23-1 20-20-20 1-20 20" fill="#DCE9D8" />
+    </>,
     "gst-registration": <>
       <rect x="81" y="31" width="138" height="153" rx="9" fill="#A5BCA5" transform="rotate(-8 150 108)" />
       <rect x="92" y="22" width="138" height="153" rx="9" fill={paper} />
@@ -43,10 +82,28 @@ export function ServiceVisual({ service }: { service: Service }) {
       <rect x="94" y="124" width="20" height="30" rx="3" fill="#C5D9C2" /><rect x="128" y="103" width="20" height="51" rx="3" fill="#829A86" /><rect x="162" y="78" width="20" height="76" rx="3" fill={green} />
       <circle cx="222" cy="148" r="35" fill={green} /><path d="M222 113v35h35" fill="#DCE9D8" /><path d="m222 148-24 25" stroke="#fff" />
     </>,
+    "audit-assurance": <>
+      <rect x="74" y="32" width="150" height="156" rx="10" fill={paper} />
+      <path d="M96 66h106M96 90h84M96 114h96M96 138h64" />
+      <circle cx="218" cy="146" r="32" fill={green} />
+      <g transform="translate(218 146)">{check}</g>
+    </>,
     "company-incorporation": <>
       <path d="M67 183V72l91-37v148Z" fill={paper} /><path d="M158 35l65 37v111h-65Z" fill={green} />
       {[0,1,2].map(row => <g key={row}><path d={`M86 ${83+row*29}v12m23-20v12m23-20v12`} stroke="#829A86" strokeWidth="9" /><path d={`M176 ${80+row*29}v12m26-1v12`} stroke="#DCE9D8" strokeWidth="8" /></g>)}
       <path d="M125 183v-28h23v28M52 184h191" /><circle cx="239" cy="151" r="27" fill={paper} /><g transform="translate(239 151)">{check}</g>
+    </>,
+    "partnership-registration": <>
+      <circle cx="115" cy="86" r="22" fill={paper} /><circle cx="195" cy="86" r="22" fill="#C5D9C2" />
+      <path d="M75 166v-24a40 40 0 0 1 80 0v24" fill={paper} />
+      <path d="M155 166v-24a40 40 0 0 1 80 0v24" fill={green} />
+      <circle cx="155" cy="148" r="24" fill={paper} /><g transform="translate(155 148)">{check}</g>
+    </>,
+    "ngo-trust-registration": <>
+      <rect x="70" y="42" width="170" height="136" rx="14" fill={paper} />
+      <path d="M106 86h98M106 108h72M106 130h86" />
+      <circle cx="218" cy="148" r="30" fill={green} />
+      <text x="196" y="154" fontSize="16" fontWeight="700" stroke="none" fill="#fff">12A</text>
     </>,
     "msme-registration": <>
       <rect x="66" y="85" width="166" height="100" rx="5" fill={paper} /><path d="M58 86 76 48h146l19 38Z" fill={green} />
@@ -64,6 +121,13 @@ export function ServiceVisual({ service }: { service: Service }) {
       <path d="M95 72Q50 22 45 65q-3 29 42 24" />
       <text x="123" y="126" fontSize="43" fontWeight="700" fill="#17452D" stroke="none">TM</text>
       <circle cx="237" cy="158" r="30" fill={green} /><text x="220" y="171" fontSize="37" fill="#fff" stroke="none">®</text>
+    </>,
+    "dsc-registration": <>
+      <rect x="66" y="76" width="128" height="62" rx="12" fill={paper} />
+      <rect x="194" y="88" width="44" height="38" rx="6" fill="#C5D9C2" />
+      <path d="M208 98h14M208 114h14M92 107h76" />
+      <circle cx="222" cy="148" r="28" fill={green} />
+      <text x="200" y="154" fontSize="15" fontWeight="700" stroke="none" fill="#fff">DSC</text>
     </>,
     "epf-esi-registration": <>
       <circle cx="104" cy="83" r="22" fill="#A5BCA5" /><circle cx="211" cy="83" r="22" fill="#A5BCA5" />

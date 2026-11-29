@@ -11,14 +11,17 @@ import { Container } from "@/components/layout/container";
 import { WhatsAppButton } from "@/components/shared/whatsapp-button";
 import { useLanguage } from "@/lib/i18n";
 import { business } from "@/config/business";
+import { localAreas } from "@/config/local-areas";
 import type { Service, ServiceCategory } from "../types/service";
 
 export function ServiceDetailView({
   service,
   category,
+  relatedServices = [],
 }: {
   service: Service;
   category?: ServiceCategory;
+  relatedServices?: Service[];
 }) {
   const { lang, t } = useLanguage();
   const isHi = lang === "hi";
@@ -122,6 +125,69 @@ export function ServiceDetailView({
                       </p>
                     </div>
                   ))}
+                </div>
+              </div>
+            )}
+
+            {/* Nearby Areas Served */}
+            <div className="p-8 rounded-2xl bg-sage-50 border border-sage-200 space-y-4">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <h2 className="text-lg font-bold text-foreground">
+                  {t(
+                    `${content.title} in Pakur & Nearby Towns`,
+                    `पाकुड़ और आसपास के शहरों में ${content.title}`
+                  )}
+                </h2>
+                <Link
+                  href="/areas"
+                  className="text-xs font-semibold text-brand-900 underline underline-offset-4 hover:text-brand-700"
+                >
+                  {t("All service areas", "सभी क्षेत्र देखें")}
+                </Link>
+              </div>
+              <p className="text-xs text-muted leading-relaxed">
+                {t(
+                  `Available via walk-in visit at Shop No. 14, Mahatma Gandhi Bus Stand, Pakur or WhatsApp document check across Pakur district, Santhal Pargana, and West Bengal border towns:`,
+                  `पाकुड़ बस स्टैंड ऑफिस में सीधी मुलाकात या आसपास के क्षेत्रों से WhatsApp द्वारा फाइलिंग:`
+                )}
+              </p>
+              <div className="flex flex-wrap gap-2">
+                {localAreas.slice(0, 8).map((area) => (
+                  <Link
+                    key={area.slug}
+                    href={`/areas/${area.slug}`}
+                    className="rounded-full border border-sage-300/80 bg-surface px-3 py-1 text-xs font-medium text-brand-900 transition-colors hover:border-brand-700 hover:bg-sage-100"
+                  >
+                    {isHi ? area.hiName : area.name}
+                  </Link>
+                ))}
+              </div>
+            </div>
+
+            {/* Related Services */}
+            {relatedServices.length > 0 && (
+              <div className="space-y-4">
+                <h2 className="text-xl font-bold text-foreground">
+                  {t("Related services", "अन्य संबंधित सेवाएं")}
+                </h2>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  {relatedServices.map((rel) => {
+                    const relContent = isHi ? rel.hi : rel;
+                    return (
+                      <Link
+                        key={rel.slug}
+                        href={`/services/${rel.slug}`}
+                        className="group rounded-2xl border border-border bg-surface p-5 transition-colors hover:border-sage-300 hover:bg-sage-50/40"
+                      >
+                        <h3 className="text-sm font-bold text-foreground group-hover:text-brand-900">
+                          {relContent.title}
+                        </h3>
+                        <p className="mt-1 text-xs text-muted leading-relaxed line-clamp-2">
+                          {relContent.shortDescription}
+                        </p>
+                      </Link>
+                    );
+                  })}
                 </div>
               </div>
             )}

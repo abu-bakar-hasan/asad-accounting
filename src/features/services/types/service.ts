@@ -22,6 +22,8 @@ export interface ServiceLocaleContent {
 export interface Service {
   slug: string;
   title: string;
+  seoTitle?: string;
+  seoDescription?: string;
   shortDescription: string;
   category: string;
   featured: boolean;

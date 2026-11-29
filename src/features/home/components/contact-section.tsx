@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { HugeiconsIcon } from "@hugeicons/react";
 import {
   Call02Icon,
@@ -15,7 +16,7 @@ import { WhatsAppButton } from "@/components/shared/whatsapp-button";
 import { business } from "@/config/business";
 import { useLanguage } from "@/lib/i18n";
 
-export function ContactSection() {
+export function ContactSection({ headingAs = "h2" }: { headingAs?: "h1" | "h2" }) {
   const [submitted, setSubmitted] = useState(false);
   const { lang, t } = useLanguage();
   const isHi = lang === "hi";
@@ -31,6 +32,7 @@ export function ContactSection() {
         {/* Contact info column */}
         <div className="lg:col-span-5 space-y-6">
           <SectionHeading
+            as={headingAs}
             title={t("Talk to us directly", "सीधे हमसे बात करें")}
             description={t(
               "Need a GST number, ITR filing, or daily bookkeeping? Call, message on WhatsApp, or visit us in Pakur.",
@@ -73,17 +75,40 @@ export function ContactSection() {
               </div>
             </a>
 
-            <div className="flex items-center gap-4 p-4 rounded-xl bg-surface border border-border">
-              <div className="w-10 h-10 rounded-lg bg-sage-100 text-brand-900 flex items-center justify-center">
+            <div className="flex items-start gap-4 p-4 rounded-xl bg-surface border border-border">
+              <div className="w-10 h-10 rounded-lg bg-sage-100 text-brand-900 flex items-center justify-center shrink-0">
                 <HugeiconsIcon icon={Location01Icon} size={20} />
               </div>
-              <div>
+              <div className="space-y-1">
                 <span className="text-xs text-muted block">
-                  {t("Office", "ऑफिस")}
+                  {t("Offices & Hours", "ऑफिस और समय")}
                 </span>
-                <span className="text-sm font-semibold text-foreground">
+                <p className="text-sm font-semibold text-foreground">
                   {t(business.address.primary, business.address.hiPrimary)}
-                </span>
+                </p>
+                <p className="text-xs text-muted">
+                  {t(business.address.alternative, business.address.hiAlternative)}
+                </p>
+                <p className="text-xs font-medium text-brand-900 pt-1">
+                  {t(business.hours.summary, business.hours.hiSummary)} ·{" "}
+                  {t(business.hours.closedDay, business.hours.hiClosedDay)}
+                </p>
+                <div className="flex flex-wrap gap-4 pt-1.5 text-xs font-semibold text-brand-900">
+                  <a
+                    href={business.googleBusinessProfileUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="underline underline-offset-4 hover:text-brand-700"
+                  >
+                    {t("Google Profile", "Google प्रोफ़ाइल")}
+                  </a>
+                  <Link
+                    href="/areas"
+                    className="underline underline-offset-4 hover:text-brand-700"
+                  >
+                    {t("Nearby Towns Served", "आसपास के सेवा क्षेत्र")}
+                  </Link>
+                </div>
               </div>
             </div>
           </div>

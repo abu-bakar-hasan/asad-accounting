@@ -1,11 +1,16 @@
 import type { Metadata } from "next";
+import { JsonLd } from "@/components/shared/json-ld";
 import { LegalPageView, type LegalSectionItem } from "@/components/shared/legal-page-view";
 import { business } from "@/config/business";
+import { createPageMetadata } from "@/lib/metadata";
+import { buildSimplePageBreadcrumbGraph } from "@/lib/structured-data";
 
-export const metadata: Metadata = {
-  title: `Privacy Policy — ${business.name}`,
-  description: `How ${business.name} handles and protects your papers.`,
-};
+export const metadata: Metadata = createPageMetadata({
+  title: "Privacy Policy",
+  description: `How ${business.name} in Pakur, Jharkhand collects, uses, and protects your PAN, Aadhaar, GST, and financial records.`,
+  path: "/privacy-policy",
+  includeFallbackOgImage: true,
+});
 
 const sections: LegalSectionItem[] = [
   {
@@ -35,15 +40,20 @@ const sections: LegalSectionItem[] = [
 ];
 
 export default function PrivacyPolicyPage() {
+  const schema = buildSimplePageBreadcrumbGraph("Privacy Policy", "/privacy-policy");
+
   return (
-    <LegalPageView
-      title="Privacy Policy"
-      hiTitle="प्राइवेसी पॉलिसी"
-      updatedLabel="Last updated: 2026"
-      hiUpdatedLabel="अंतिम अपडेट: 2026"
-      intro={`At ${business.name}, we treat your financial and ID papers with strict care. Here is how we handle them.`}
-      hiIntro={`${business.hiName} में हम आपके वित्तीय और पहचान संबंधी कागज़ों की सुरक्षा का पूरा ध्यान रखते हैं।`}
-      sections={sections}
-    />
+    <>
+      <JsonLd data={schema} />
+      <LegalPageView
+        title="Privacy Policy"
+        hiTitle="प्राइवेसी पॉलिसी"
+        updatedLabel="Last updated: 2026"
+        hiUpdatedLabel="अंतिम अपडेट: 2026"
+        intro={`At ${business.name}, we treat your financial and ID papers with strict care. Here is how we handle them.`}
+        hiIntro={`${business.hiName} में हम आपके वित्तीय और पहचान संबंधी कागज़ों की सुरक्षा का पूरा ध्यान रखते हैं।`}
+        sections={sections}
+      />
+    </>
   );
 }

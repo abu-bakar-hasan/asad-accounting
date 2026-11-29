@@ -15,6 +15,7 @@ export const navigationConfig: {
   mainNav: [
     { title: "Home", hiTitle: "होम", href: "/" },
     { title: "Services", hiTitle: "सेवाएं", href: "/services" },
+    { title: "Service Areas", hiTitle: "सेवा क्षेत्र", href: "/areas" },
     { title: "About", hiTitle: "हमारे बारे में", href: "/about" },
     { title: "Contact", hiTitle: "संपर्क", href: "/contact" },
   ],
@@ -25,11 +26,13 @@ export const navigationConfig: {
       { title: "Income Tax Return (ITR)", hiTitle: "इनकम टैक्स रिटर्न (ITR)", href: "/services/itr-filing" },
       { title: "Accounting & Bookkeeping", hiTitle: "अकाउंटिंग और बही-खाता", href: "/services/accounting-bookkeeping" },
       { title: "Company Registration", hiTitle: "कंपनी रजिस्ट्रेशन", href: "/services/company-incorporation" },
-      { title: "MSME / Udyam", hiTitle: "MSME / उद्यम", href: "/services/msme-registration" },
+      { title: "NGO, Trust & 12A/80G", hiTitle: "NGO, ट्रस्ट व 12A/80G", href: "/services/ngo-trust-registration" },
+      { title: "Government E-Tender", hiTitle: "सरकारी ई-टेंडर", href: "/services/tender-filing" },
     ],
     company: [
       { title: "About Md Asad Ansari", hiTitle: "मो. असद अंसारी", href: "/about" },
       { title: "All Services", hiTitle: "सभी सेवाएं", href: "/services" },
+      { title: "Service Areas & Nearby Towns", hiTitle: "आसपास के शहर व ब्लॉक", href: "/areas" },
       { title: "Pakur Offices", hiTitle: "पाकुड़ ऑफिस", href: "/contact#locations" },
       { title: "Talk to Us", hiTitle: "सलाह लें", href: "/contact" },
     ],

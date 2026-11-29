@@ -25,12 +25,19 @@ export function getServiceIcon(slug: string) {
     case "gst-return-filing":
       return File02Icon;
     case "itr-filing":
+    case "professional-tax":
+    case "pan-services":
       return Analytics01Icon;
     case "accounting-bookkeeping":
       return ChartHistogramIcon;
     case "balance-sheet-finalization":
       return Briefcase01Icon;
+    case "audit-assurance":
+      return DocumentValidationIcon;
     case "company-incorporation":
+    case "partnership-registration":
+    case "ngo-trust-registration":
+    case "e-anudaan-fpo-darpan":
       return Building01Icon;
     case "msme-registration":
       return Certificate01Icon;
@@ -38,9 +45,15 @@ export function getServiceIcon(slug: string) {
       return Stamp01Icon;
     case "trademark-registration":
       return TrademarkIcon;
+    case "dsc-registration":
+      return Certificate01Icon;
     case "epf-esi-registration":
+    case "other-legal-compliances":
       return ShieldCheckIcon;
+    case "deed-writing":
+      return File02Icon;
     case "tender-filing":
+    case "government-contractor-license":
       return DocumentValidationIcon;
     default:
       return File01Icon;

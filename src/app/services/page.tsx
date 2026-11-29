@@ -1,16 +1,26 @@
 import type { Metadata } from "next";
+import { JsonLd } from "@/components/shared/json-ld";
 import { ServicesPageView } from "@/features/services/components/services-page-view";
 import { getAllServices, getAllCategories } from "@/features/services/utils/get-service";
-import { business } from "@/config/business";
+import { createPageMetadata } from "@/lib/metadata";
+import { buildServicesDirectoryGraph } from "@/lib/structured-data";
 
-export const metadata: Metadata = {
-  title: `Our Services — ${business.name}`,
-  description: `GST, Income Tax, accounting, company setup, and license services in Pakur, Jharkhand.`,
-};
+export const metadata: Metadata = createPageMetadata({
+  title: "GST, ITR, Accounting & Registration Services",
+  description:
+    "Explore 21 tax, GST, ITR, Tally accounting, CMA loan report, Company/LLP/NGO setup, Udyam, FSSAI, DSC & e-tender services in Pakur, Jharkhand.",
+  path: "/services",
+});
 
 export default function ServicesPage() {
   const services = getAllServices();
   const categories = getAllCategories();
+  const schema = buildServicesDirectoryGraph(services);
 
-  return <ServicesPageView services={services} categories={categories} />;
+  return (
+    <>
+      <JsonLd data={schema} />
+      <ServicesPageView services={services} categories={categories} />
+    </>
+  );
 }

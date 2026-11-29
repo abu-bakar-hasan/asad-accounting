@@ -1,12 +1,15 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
+import { JsonLd } from "@/components/shared/json-ld";
 import { ServiceDetailView } from "@/features/services/components/service-detail-view";
 import {
   getAllServices,
   getServiceBySlug,
   getCategoryById,
+  getServicesByCategory,
 } from "@/features/services/utils/get-service";
-import { business } from "@/config/business";
+import { createPageMetadata } from "@/lib/metadata";
+import { buildServiceDetailGraph } from "@/lib/structured-data";
 
 export async function generateStaticParams() {
   const services = getAllServices();
@@ -26,13 +29,15 @@ export async function generateMetadata({
   if (!service) {
     return {
       title: "Service Not Found",
+      robots: { index: false, follow: false },
     };
   }
 
-  return {
-    title: `${service.title} — ${business.name}`,
-    description: service.shortDescription,
-  };
+  return createPageMetadata({
+    title: service.seoTitle || `${service.title} in Pakur, Jharkhand`,
+    description: service.seoDescription || service.description,
+    path: `/services/${service.slug}`,
+  });
 }
 
 export default async function ServiceDetailPage({
@@ -48,6 +53,19 @@ export default async function ServiceDetailPage({
   }
 
   const category = getCategoryById(service.category);
+  const relatedServices = getServicesByCategory(service.category)
+    .filter((item) => item.slug !== service.slug)
+    .slice(0, 4);
+  const schema = buildServiceDetailGraph(service, category);
 
-  return <ServiceDetailView service={service} category={category} />;
+  return (
+    <>
+      <JsonLd data={schema} />
+      <ServiceDetailView
+        service={service}
+        category={category}
+        relatedServices={relatedServices}
+      />
+    </>
+  );
 }

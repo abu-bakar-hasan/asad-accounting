@@ -58,16 +58,13 @@ export function GoogleReviewsSection() {
             <div>
               <div className="inline-flex items-center gap-2 text-xs font-semibold text-muted">
                 <GoogleMark />
-                <span>
+                <h2 id="google-reviews-heading">
                   {t("Google Business Profile · Pakur", "Google बिज़नेस प्रोफ़ाइल · पाकुड़")}
-                </span>
+                </h2>
               </div>
 
               <div className="mt-5 flex items-baseline gap-4">
-                <span
-                  id="google-reviews-heading"
-                  className="text-6xl font-semibold tracking-tight tabular-nums text-foreground sm:text-7xl"
-                >
+                <span className="text-6xl font-semibold tracking-tight tabular-nums text-foreground sm:text-7xl">
                   {rating.toFixed(1)}
                 </span>
                 <div className="space-y-1">
