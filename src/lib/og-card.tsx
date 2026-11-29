@@ -35,7 +35,7 @@ function getHostname(url: string): string {
   try {
     return new URL(url).hostname;
   } catch {
-    return "asadaccounting.com";
+    return "asad-accountancy.vercel.app";
   }
 }
 

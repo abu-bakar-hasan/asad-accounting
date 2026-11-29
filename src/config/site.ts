@@ -1,7 +1,7 @@
 import { business } from "./business";
 
 const resolvedSiteUrl = (
-  process.env.NEXT_PUBLIC_SITE_URL || "https://asadaccounting.com"
+  process.env.NEXT_PUBLIC_SITE_URL || "https://asad-accountancy.vercel.app"
 ).replace(/\/$/, "");
 
 export const siteConfig = {
