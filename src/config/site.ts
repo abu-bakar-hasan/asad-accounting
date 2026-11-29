@@ -15,6 +15,7 @@ export const siteConfig = {
   links: {
     whatsapp: "https://wa.me/918797124734",
     instagram: business.instagramUrl,
+    facebook: business.facebookUrl,
     googleBusinessProfile: business.googleBusinessProfileUrl,
     googleMaps: business.googleMapsUrl,
   },

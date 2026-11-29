@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { ArrowUpRight01Icon } from "@hugeicons/core-free-icons";
+import { SocialLinks } from "@/components/shared/social-links";
 import { business } from "@/config/business";
 import { navigationConfig } from "@/config/navigation";
 import { useLanguage } from "@/lib/i18n";
@@ -92,6 +93,9 @@ export function Footer() {
                 <p>{t(business.address.primary, business.address.hiPrimary)}</p>
                 <p>{t(business.address.alternative, business.address.hiAlternative)}</p>
                 <a href={`tel:${business.phone}`} className={`${linkStyle} font-medium`}>{business.displayPhone}</a>
+                <div className="flex flex-wrap items-center gap-2 pt-1">
+                  <SocialLinks variant="pill" />
+                </div>
               </div>
             </div>
           </div>

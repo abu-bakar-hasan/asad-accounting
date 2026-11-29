@@ -11,6 +11,7 @@ import {
 } from "@hugeicons/core-free-icons";
 import { Container } from "@/components/layout/container";
 import { SectionHeading } from "@/components/shared/section-heading";
+import { SocialLinks } from "@/components/shared/social-links";
 import { WhatsAppButton } from "@/components/shared/whatsapp-button";
 import { business } from "@/config/business";
 import { useLanguage } from "@/lib/i18n";
@@ -88,7 +89,7 @@ export function ContactSection({ headingAs = "h2" }: { headingAs?: "h1" | "h2" }
                   {t(business.hours.summary, business.hours.hiSummary)} ·{" "}
                   {t(business.hours.closedDay, business.hours.hiClosedDay)}
                 </p>
-                <div className="flex flex-wrap gap-4 pt-1.5 text-xs font-semibold text-brand-900">
+                <div className="flex flex-wrap items-center gap-x-4 gap-y-2 pt-1.5 text-xs font-semibold text-brand-900">
                   <a
                     href={business.googleBusinessProfileUrl}
                     target="_blank"
@@ -97,6 +98,7 @@ export function ContactSection({ headingAs = "h2" }: { headingAs?: "h1" | "h2" }
                   >
                     {t("Google Profile", "Google प्रोफ़ाइल")}
                   </a>
+                  <SocialLinks variant="inline" />
                 </div>
               </div>
             </div>

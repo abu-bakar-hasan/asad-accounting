@@ -60,7 +60,7 @@ export function buildProprietorSchema() {
     jobTitle: `Proprietor & ${business.category}`,
     description: `${business.proprietor} (${business.qualification}) leads ${business.name} in Pakur, Jharkhand.`,
     worksFor: { "@id": ORG_ID },
-    sameAs: [business.instagramUrl],
+    sameAs: [business.instagramUrl, business.facebookUrl],
   };
 }
 
@@ -140,6 +140,7 @@ export function buildLocalBusinessSchema(options?: { includeCatalog?: boolean; i
       business.googleBusinessProfileUrl,
       business.googleMapsUrl,
       business.instagramUrl,
+      business.facebookUrl,
     ],
     areaServed,
   };

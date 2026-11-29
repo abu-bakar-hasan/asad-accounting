@@ -16,6 +16,8 @@ export function GET() {
     `Canonical Website: ${siteConfig.url}`,
     `Google Business Profile: ${business.googleBusinessProfileUrl}`,
     `Google Maps: ${business.googleMapsUrl}`,
+    `Instagram: ${business.instagramUrl}`,
+    `Facebook: ${business.facebookUrl}`,
     `Rating: ${googleBusinessProfile.rating.toFixed(1)} / 5 (${googleBusinessProfile.totalReviews} Google reviews)`,
     `Proprietor: ${business.proprietor} (${business.qualification})`,
     `Primary Address: ${business.address.primary}`,

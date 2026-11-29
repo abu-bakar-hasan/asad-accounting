@@ -22,6 +22,8 @@ export function GET() {
     `- Email: ${business.email}`,
     `- Hours: ${business.hours.summary} (${business.hours.closedDay})`,
     `- Google Business Profile: ${business.googleBusinessProfileUrl} (${googleBusinessProfile.rating.toFixed(1)}/5 across ${googleBusinessProfile.totalReviews} reviews)`,
+    `- Instagram: ${business.instagramUrl}`,
+    `- Facebook: ${business.facebookUrl}`,
     "",
     "## Core Pages",
     `- [Home](${siteConfig.url}/): Overview, services, compliance process, tax calendar, and FAQs`,
